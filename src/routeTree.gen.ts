@@ -10,33 +10,323 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminCatalogoRouteImport } from './routes/admin.catalogo'
+import { Route as AdminConteudosRouteImport } from './routes/admin.conteudos'
+import { Route as AdminDefinicoesRouteImport } from './routes/admin.definicoes'
+import { Route as AdminEscolasRouteImport } from './routes/admin.escolas'
+import { Route as AdminPainelRouteImport } from './routes/admin.painel'
+import { Route as AdminUtilizadoresRouteImport } from './routes/admin.utilizadores'
+import { Route as AdminVendasRouteImport } from './routes/admin.vendas'
+import { Route as AlunoBibliotecaRouteImport } from './routes/aluno.biblioteca'
+import { Route as AlunoComprasRouteImport } from './routes/aluno.compras'
+import { Route as AlunoHistoricoRouteImport } from './routes/aluno.historico'
+import { Route as AlunoPainelRouteImport } from './routes/aluno.painel'
+import { Route as AlunoTestesRouteImport } from './routes/aluno.testes'
+import { Route as AlunoVideosRouteImport } from './routes/aluno.videos'
+import { Route as EscolaAlunosRouteImport } from './routes/escola.alunos'
+import { Route as EscolaInstrutoresRouteImport } from './routes/escola.instrutores'
+import { Route as EscolaPainelRouteImport } from './routes/escola.painel'
+import { Route as InstrutorAlunosRouteImport } from './routes/instrutor.alunos'
+import { Route as InstrutorAvaliacaoRouteImport } from './routes/instrutor.avaliacao'
+import { Route as InstrutorComercialRouteImport } from './routes/instrutor.comercial'
+import { Route as InstrutorPainelRouteImport } from './routes/instrutor.painel'
+import { Route as AlunoLeitorIdRouteImport } from './routes/aluno.leitor.$id'
+import { Route as InstrutorAlunoIdRouteImport } from './routes/instrutor.aluno.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminCatalogoRoute = AdminCatalogoRouteImport.update({
+  id: '/admin/catalogo',
+  path: '/admin/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminConteudosRoute = AdminConteudosRouteImport.update({
+  id: '/admin/conteudos',
+  path: '/admin/conteudos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDefinicoesRoute = AdminDefinicoesRouteImport.update({
+  id: '/admin/definicoes',
+  path: '/admin/definicoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEscolasRoute = AdminEscolasRouteImport.update({
+  id: '/admin/escolas',
+  path: '/admin/escolas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPainelRoute = AdminPainelRouteImport.update({
+  id: '/admin/painel',
+  path: '/admin/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUtilizadoresRoute = AdminUtilizadoresRouteImport.update({
+  id: '/admin/utilizadores',
+  path: '/admin/utilizadores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminVendasRoute = AdminVendasRouteImport.update({
+  id: '/admin/vendas',
+  path: '/admin/vendas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoBibliotecaRoute = AlunoBibliotecaRouteImport.update({
+  id: '/aluno/biblioteca',
+  path: '/aluno/biblioteca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoComprasRoute = AlunoComprasRouteImport.update({
+  id: '/aluno/compras',
+  path: '/aluno/compras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoHistoricoRoute = AlunoHistoricoRouteImport.update({
+  id: '/aluno/historico',
+  path: '/aluno/historico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoPainelRoute = AlunoPainelRouteImport.update({
+  id: '/aluno/painel',
+  path: '/aluno/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoTestesRoute = AlunoTestesRouteImport.update({
+  id: '/aluno/testes',
+  path: '/aluno/testes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoVideosRoute = AlunoVideosRouteImport.update({
+  id: '/aluno/videos',
+  path: '/aluno/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscolaAlunosRoute = EscolaAlunosRouteImport.update({
+  id: '/escola/alunos',
+  path: '/escola/alunos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscolaInstrutoresRoute = EscolaInstrutoresRouteImport.update({
+  id: '/escola/instrutores',
+  path: '/escola/instrutores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscolaPainelRoute = EscolaPainelRouteImport.update({
+  id: '/escola/painel',
+  path: '/escola/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrutorAlunosRoute = InstrutorAlunosRouteImport.update({
+  id: '/instrutor/alunos',
+  path: '/instrutor/alunos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrutorAvaliacaoRoute = InstrutorAvaliacaoRouteImport.update({
+  id: '/instrutor/avaliacao',
+  path: '/instrutor/avaliacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrutorComercialRoute = InstrutorComercialRouteImport.update({
+  id: '/instrutor/comercial',
+  path: '/instrutor/comercial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrutorPainelRoute = InstrutorPainelRouteImport.update({
+  id: '/instrutor/painel',
+  path: '/instrutor/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlunoLeitorIdRoute = AlunoLeitorIdRouteImport.update({
+  id: '/aluno/leitor/$id',
+  path: '/aluno/leitor/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstrutorAlunoIdRoute = InstrutorAlunoIdRouteImport.update({
+  id: '/instrutor/aluno/$id',
+  path: '/instrutor/aluno/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin/catalogo': typeof AdminCatalogoRoute
+  '/admin/conteudos': typeof AdminConteudosRoute
+  '/admin/definicoes': typeof AdminDefinicoesRoute
+  '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/painel': typeof AdminPainelRoute
+  '/admin/utilizadores': typeof AdminUtilizadoresRoute
+  '/admin/vendas': typeof AdminVendasRoute
+  '/aluno/biblioteca': typeof AlunoBibliotecaRoute
+  '/aluno/compras': typeof AlunoComprasRoute
+  '/aluno/historico': typeof AlunoHistoricoRoute
+  '/aluno/painel': typeof AlunoPainelRoute
+  '/aluno/testes': typeof AlunoTestesRoute
+  '/aluno/videos': typeof AlunoVideosRoute
+  '/escola/alunos': typeof EscolaAlunosRoute
+  '/escola/instrutores': typeof EscolaInstrutoresRoute
+  '/escola/painel': typeof EscolaPainelRoute
+  '/instrutor/alunos': typeof InstrutorAlunosRoute
+  '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
+  '/instrutor/comercial': typeof InstrutorComercialRoute
+  '/instrutor/painel': typeof InstrutorPainelRoute
+  '/aluno/leitor/$id': typeof AlunoLeitorIdRoute
+  '/instrutor/aluno/$id': typeof InstrutorAlunoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/catalogo': typeof AdminCatalogoRoute
+  '/admin/conteudos': typeof AdminConteudosRoute
+  '/admin/definicoes': typeof AdminDefinicoesRoute
+  '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/painel': typeof AdminPainelRoute
+  '/admin/utilizadores': typeof AdminUtilizadoresRoute
+  '/admin/vendas': typeof AdminVendasRoute
+  '/aluno/biblioteca': typeof AlunoBibliotecaRoute
+  '/aluno/compras': typeof AlunoComprasRoute
+  '/aluno/historico': typeof AlunoHistoricoRoute
+  '/aluno/painel': typeof AlunoPainelRoute
+  '/aluno/testes': typeof AlunoTestesRoute
+  '/aluno/videos': typeof AlunoVideosRoute
+  '/escola/alunos': typeof EscolaAlunosRoute
+  '/escola/instrutores': typeof EscolaInstrutoresRoute
+  '/escola/painel': typeof EscolaPainelRoute
+  '/instrutor/alunos': typeof InstrutorAlunosRoute
+  '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
+  '/instrutor/comercial': typeof InstrutorComercialRoute
+  '/instrutor/painel': typeof InstrutorPainelRoute
+  '/aluno/leitor/$id': typeof AlunoLeitorIdRoute
+  '/instrutor/aluno/$id': typeof InstrutorAlunoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin/catalogo': typeof AdminCatalogoRoute
+  '/admin/conteudos': typeof AdminConteudosRoute
+  '/admin/definicoes': typeof AdminDefinicoesRoute
+  '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/painel': typeof AdminPainelRoute
+  '/admin/utilizadores': typeof AdminUtilizadoresRoute
+  '/admin/vendas': typeof AdminVendasRoute
+  '/aluno/biblioteca': typeof AlunoBibliotecaRoute
+  '/aluno/compras': typeof AlunoComprasRoute
+  '/aluno/historico': typeof AlunoHistoricoRoute
+  '/aluno/painel': typeof AlunoPainelRoute
+  '/aluno/testes': typeof AlunoTestesRoute
+  '/aluno/videos': typeof AlunoVideosRoute
+  '/escola/alunos': typeof EscolaAlunosRoute
+  '/escola/instrutores': typeof EscolaInstrutoresRoute
+  '/escola/painel': typeof EscolaPainelRoute
+  '/instrutor/alunos': typeof InstrutorAlunosRoute
+  '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
+  '/instrutor/comercial': typeof InstrutorComercialRoute
+  '/instrutor/painel': typeof InstrutorPainelRoute
+  '/aluno/leitor/$id': typeof AlunoLeitorIdRoute
+  '/instrutor/aluno/$id': typeof InstrutorAlunoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin/catalogo'
+    | '/admin/conteudos'
+    | '/admin/definicoes'
+    | '/admin/escolas'
+    | '/admin/painel'
+    | '/admin/utilizadores'
+    | '/admin/vendas'
+    | '/aluno/biblioteca'
+    | '/aluno/compras'
+    | '/aluno/historico'
+    | '/aluno/painel'
+    | '/aluno/testes'
+    | '/aluno/videos'
+    | '/escola/alunos'
+    | '/escola/instrutores'
+    | '/escola/painel'
+    | '/instrutor/alunos'
+    | '/instrutor/avaliacao'
+    | '/instrutor/comercial'
+    | '/instrutor/painel'
+    | '/aluno/leitor/$id'
+    | '/instrutor/aluno/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin/catalogo'
+    | '/admin/conteudos'
+    | '/admin/definicoes'
+    | '/admin/escolas'
+    | '/admin/painel'
+    | '/admin/utilizadores'
+    | '/admin/vendas'
+    | '/aluno/biblioteca'
+    | '/aluno/compras'
+    | '/aluno/historico'
+    | '/aluno/painel'
+    | '/aluno/testes'
+    | '/aluno/videos'
+    | '/escola/alunos'
+    | '/escola/instrutores'
+    | '/escola/painel'
+    | '/instrutor/alunos'
+    | '/instrutor/avaliacao'
+    | '/instrutor/comercial'
+    | '/instrutor/painel'
+    | '/aluno/leitor/$id'
+    | '/instrutor/aluno/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin/catalogo'
+    | '/admin/conteudos'
+    | '/admin/definicoes'
+    | '/admin/escolas'
+    | '/admin/painel'
+    | '/admin/utilizadores'
+    | '/admin/vendas'
+    | '/aluno/biblioteca'
+    | '/aluno/compras'
+    | '/aluno/historico'
+    | '/aluno/painel'
+    | '/aluno/testes'
+    | '/aluno/videos'
+    | '/escola/alunos'
+    | '/escola/instrutores'
+    | '/escola/painel'
+    | '/instrutor/alunos'
+    | '/instrutor/avaliacao'
+    | '/instrutor/comercial'
+    | '/instrutor/painel'
+    | '/aluno/leitor/$id'
+    | '/instrutor/aluno/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminCatalogoRoute: typeof AdminCatalogoRoute
+  AdminConteudosRoute: typeof AdminConteudosRoute
+  AdminDefinicoesRoute: typeof AdminDefinicoesRoute
+  AdminEscolasRoute: typeof AdminEscolasRoute
+  AdminPainelRoute: typeof AdminPainelRoute
+  AdminUtilizadoresRoute: typeof AdminUtilizadoresRoute
+  AdminVendasRoute: typeof AdminVendasRoute
+  AlunoBibliotecaRoute: typeof AlunoBibliotecaRoute
+  AlunoComprasRoute: typeof AlunoComprasRoute
+  AlunoHistoricoRoute: typeof AlunoHistoricoRoute
+  AlunoPainelRoute: typeof AlunoPainelRoute
+  AlunoTestesRoute: typeof AlunoTestesRoute
+  AlunoVideosRoute: typeof AlunoVideosRoute
+  EscolaAlunosRoute: typeof EscolaAlunosRoute
+  EscolaInstrutoresRoute: typeof EscolaInstrutoresRoute
+  EscolaPainelRoute: typeof EscolaPainelRoute
+  InstrutorAlunosRoute: typeof InstrutorAlunosRoute
+  InstrutorAvaliacaoRoute: typeof InstrutorAvaliacaoRoute
+  InstrutorComercialRoute: typeof InstrutorComercialRoute
+  InstrutorPainelRoute: typeof InstrutorPainelRoute
+  AlunoLeitorIdRoute: typeof AlunoLeitorIdRoute
+  InstrutorAlunoIdRoute: typeof InstrutorAlunoIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +338,187 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/catalogo': {
+      id: '/admin/catalogo'
+      path: '/admin/catalogo'
+      fullPath: '/admin/catalogo'
+      preLoaderRoute: typeof AdminCatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/conteudos': {
+      id: '/admin/conteudos'
+      path: '/admin/conteudos'
+      fullPath: '/admin/conteudos'
+      preLoaderRoute: typeof AdminConteudosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/definicoes': {
+      id: '/admin/definicoes'
+      path: '/admin/definicoes'
+      fullPath: '/admin/definicoes'
+      preLoaderRoute: typeof AdminDefinicoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/escolas': {
+      id: '/admin/escolas'
+      path: '/admin/escolas'
+      fullPath: '/admin/escolas'
+      preLoaderRoute: typeof AdminEscolasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/painel': {
+      id: '/admin/painel'
+      path: '/admin/painel'
+      fullPath: '/admin/painel'
+      preLoaderRoute: typeof AdminPainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/utilizadores': {
+      id: '/admin/utilizadores'
+      path: '/admin/utilizadores'
+      fullPath: '/admin/utilizadores'
+      preLoaderRoute: typeof AdminUtilizadoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/vendas': {
+      id: '/admin/vendas'
+      path: '/admin/vendas'
+      fullPath: '/admin/vendas'
+      preLoaderRoute: typeof AdminVendasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/biblioteca': {
+      id: '/aluno/biblioteca'
+      path: '/aluno/biblioteca'
+      fullPath: '/aluno/biblioteca'
+      preLoaderRoute: typeof AlunoBibliotecaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/compras': {
+      id: '/aluno/compras'
+      path: '/aluno/compras'
+      fullPath: '/aluno/compras'
+      preLoaderRoute: typeof AlunoComprasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/historico': {
+      id: '/aluno/historico'
+      path: '/aluno/historico'
+      fullPath: '/aluno/historico'
+      preLoaderRoute: typeof AlunoHistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/painel': {
+      id: '/aluno/painel'
+      path: '/aluno/painel'
+      fullPath: '/aluno/painel'
+      preLoaderRoute: typeof AlunoPainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/testes': {
+      id: '/aluno/testes'
+      path: '/aluno/testes'
+      fullPath: '/aluno/testes'
+      preLoaderRoute: typeof AlunoTestesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/videos': {
+      id: '/aluno/videos'
+      path: '/aluno/videos'
+      fullPath: '/aluno/videos'
+      preLoaderRoute: typeof AlunoVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escola/alunos': {
+      id: '/escola/alunos'
+      path: '/escola/alunos'
+      fullPath: '/escola/alunos'
+      preLoaderRoute: typeof EscolaAlunosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escola/instrutores': {
+      id: '/escola/instrutores'
+      path: '/escola/instrutores'
+      fullPath: '/escola/instrutores'
+      preLoaderRoute: typeof EscolaInstrutoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escola/painel': {
+      id: '/escola/painel'
+      path: '/escola/painel'
+      fullPath: '/escola/painel'
+      preLoaderRoute: typeof EscolaPainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrutor/alunos': {
+      id: '/instrutor/alunos'
+      path: '/instrutor/alunos'
+      fullPath: '/instrutor/alunos'
+      preLoaderRoute: typeof InstrutorAlunosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrutor/avaliacao': {
+      id: '/instrutor/avaliacao'
+      path: '/instrutor/avaliacao'
+      fullPath: '/instrutor/avaliacao'
+      preLoaderRoute: typeof InstrutorAvaliacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrutor/comercial': {
+      id: '/instrutor/comercial'
+      path: '/instrutor/comercial'
+      fullPath: '/instrutor/comercial'
+      preLoaderRoute: typeof InstrutorComercialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrutor/painel': {
+      id: '/instrutor/painel'
+      path: '/instrutor/painel'
+      fullPath: '/instrutor/painel'
+      preLoaderRoute: typeof InstrutorPainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aluno/leitor/$id': {
+      id: '/aluno/leitor/$id'
+      path: '/aluno/leitor/$id'
+      fullPath: '/aluno/leitor/$id'
+      preLoaderRoute: typeof AlunoLeitorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instrutor/aluno/$id': {
+      id: '/instrutor/aluno/$id'
+      path: '/instrutor/aluno/$id'
+      fullPath: '/instrutor/aluno/$id'
+      preLoaderRoute: typeof InstrutorAlunoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminCatalogoRoute: AdminCatalogoRoute,
+  AdminConteudosRoute: AdminConteudosRoute,
+  AdminDefinicoesRoute: AdminDefinicoesRoute,
+  AdminEscolasRoute: AdminEscolasRoute,
+  AdminPainelRoute: AdminPainelRoute,
+  AdminUtilizadoresRoute: AdminUtilizadoresRoute,
+  AdminVendasRoute: AdminVendasRoute,
+  AlunoBibliotecaRoute: AlunoBibliotecaRoute,
+  AlunoComprasRoute: AlunoComprasRoute,
+  AlunoHistoricoRoute: AlunoHistoricoRoute,
+  AlunoPainelRoute: AlunoPainelRoute,
+  AlunoTestesRoute: AlunoTestesRoute,
+  AlunoVideosRoute: AlunoVideosRoute,
+  EscolaAlunosRoute: EscolaAlunosRoute,
+  EscolaInstrutoresRoute: EscolaInstrutoresRoute,
+  EscolaPainelRoute: EscolaPainelRoute,
+  InstrutorAlunosRoute: InstrutorAlunosRoute,
+  InstrutorAvaliacaoRoute: InstrutorAvaliacaoRoute,
+  InstrutorComercialRoute: InstrutorComercialRoute,
+  InstrutorPainelRoute: InstrutorPainelRoute,
+  AlunoLeitorIdRoute: AlunoLeitorIdRoute,
+  InstrutorAlunoIdRoute: InstrutorAlunoIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
