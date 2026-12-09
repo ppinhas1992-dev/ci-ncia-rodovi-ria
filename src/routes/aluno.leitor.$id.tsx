@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight, Lock } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { saveOpened } from "@/services/local-progress";
 import { AppShell } from "@/components/app/app-shell";
 import { EmptyState } from "@/components/app/ui-kit";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ function Page() {
   const visible = owned ? pages.length : 1;
   const [p, setP] = useState(0);
   const locked = p >= visible;
+  useEffect(() => { if (content) saveOpened(id, locked ? undefined : p); }, [id, p, locked, content]);
   return (
     <AppShell role="aluno" title={content?.title ?? "Leitor"} description="Leitor demonstrativo — páginas de amostra originais, sem conteúdo real." actions={<Button asChild variant="outline" size="sm"><Link to="/aluno/biblioteca"><ArrowLeft />Biblioteca</Link></Button>}>
       <div className="mx-auto max-w-2xl">
