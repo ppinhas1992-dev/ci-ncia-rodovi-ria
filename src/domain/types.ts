@@ -23,3 +23,8 @@ export interface Sale { id: string; date: string; studentId: string; contentId: 
 
 export interface QuizQuestion { id: string; category: LicenseCategory; question: string; options: string[]; correct: number; explanation: string; }
 export interface PlatformSettings { commissionCents: number; defaultDiscountPct: number; currency: "EUR"; }
+
+/** Simulated only. No device location or background collection. */
+export interface PracticePoint { id: string; x: number; y: number; latitude: number; longitude: number; minute: number; km: number; label: string; }
+export interface PracticeEvent { pointId: string; competencyId: string; note: string; }
+export interface PracticeRecord { lessonId: string; studentId: string; instructorId: string; status: "em curso" | "pausada" | "terminada" | "validada"; step: number; events: PracticeEvent[]; source: "simulado"; }

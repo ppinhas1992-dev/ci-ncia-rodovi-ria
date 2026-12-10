@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Instructor practical prototype
+- Keep simulated practical sessions in DemoState.practices, keyed by lessonId with original instructorId; this preserves history without changing commercial attribution.
+- Keep cycle transitions and human-rating validation in services/practice.ts with tests; SVG diagrams are static schematics, never geographic tracking.
+- Real GPS requires a separately reviewed provider, lesson-scoped consent, privacy/retention validation and native offline/background tests; no geolocation calls in this prototype.

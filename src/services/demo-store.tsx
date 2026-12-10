@@ -1,10 +1,11 @@
 // Local demo state (in-memory + localStorage). Swap for API-backed repositories in production.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import * as mock from "@/data/mock";
-import type { AccessRight, CatalogItem, Evaluation, InstructorLink, PlatformSettings, Sale } from "@/domain/types";
+import type { AccessRight, CatalogItem, Evaluation, InstructorLink, PlatformSettings, PracticeRecord, Sale } from "@/domain/types";
 import { createRepository, type Repository } from "./repository";
 
 export interface DemoState {
+  practices: PracticeRecord[];
   catalog: CatalogItem[];
   accessRights: AccessRight[];
   evaluations: Evaluation[];
@@ -14,6 +15,7 @@ export interface DemoState {
 }
 
 const initialState = (): DemoState => ({
+  practices: [],
   catalog: mock.catalog, accessRights: mock.accessRights, evaluations: mock.evaluations,
   instructorLinks: mock.instructorLinks, sales: mock.sales, settings: mock.initialSettings,
 });
