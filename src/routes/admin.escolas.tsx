@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { appendAudit } from "@/services/audit";
 import { Building2, Pencil, Plus, Search } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -25,7 +26,7 @@ function Page() {
   const save = () => {
     if (!edit) return; const e = validateSchool(edit, state.schools, edit.id); setErr(e); if (Object.keys(e).length) return;
     const row: School = { id: edit.id ?? nextId("e", state.schools), name: edit.name!.trim(), city: edit.city!.trim(), active: edit.active !== false };
-    update((s) => ({ ...s, schools: edit.id ? s.schools.map((x) => (x.id === row.id ? row : x)) : [...s.schools, row] }));
+    update((s) => appendAudit({ ...s, schools: edit.id ? s.schools.map((x) => (x.id === row.id ? row : x)) : [...s.schools, row] }, "estado", row.id, edit.id ? `Escola editada${"active" in row ? ` · ${row.active === false ? "inativa" : "ativa"}` : ""}` : "Escola criada"));
     toast.success(edit.id ? "Escola atualizada (local)." : "Escola fictícia criada (local)."); setEdit(null);
   };
   return (

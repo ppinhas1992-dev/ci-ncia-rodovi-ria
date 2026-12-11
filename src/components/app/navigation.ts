@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Building2, ClipboardCheck, GraduationCap, History, LayoutDashboard, Library, PlayCircle, Settings, ShoppingBag, Tags, Users, Wallet, type LucideIcon } from "lucide-react";
+import { BarChart3, BookOpen, Building2, ClipboardCheck, GraduationCap, History, LayoutDashboard, Library, PlayCircle, Settings, ShoppingBag, Tags, Users, Wallet, type LucideIcon, GaugeCircle } from "lucide-react";
 import type { Role } from "@/domain/types";
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; }
@@ -24,6 +24,7 @@ export const navByRole: Record<Role, NavItem[]> = {
     { to: "/escola/painel", label: "Painel", icon: LayoutDashboard },
     { to: "/escola/instrutores", label: "Instrutores", icon: GraduationCap },
     { to: "/escola/alunos", label: "Alunos", icon: Users },
+    { to: "/escola/qualidade", label: "Qualidade pedagógica", icon: GaugeCircle },
   ],
   admin: [
     { to: "/admin/painel", label: "Painel global", icon: LayoutDashboard },
@@ -32,6 +33,9 @@ export const navByRole: Record<Role, NavItem[]> = {
     { to: "/admin/conteudos", label: "Biblioteca e conteúdos", icon: BookOpen },
     { to: "/admin/catalogo", label: "Catálogo e preços", icon: Tags },
     { to: "/admin/vendas", label: "Vendas e relatórios", icon: BarChart3 },
+    { to: "/admin/modelos", label: "Modelos de avaliação", icon: ClipboardCheck },
+    { to: "/admin/qualidade", label: "Qualidade pedagógica", icon: GaugeCircle },
+    { to: "/admin/auditoria", label: "Auditoria (simulada)", icon: History },
     { to: "/admin/definicoes", label: "Definições", icon: Settings },
   ],
 };

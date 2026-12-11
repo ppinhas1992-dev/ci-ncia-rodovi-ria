@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { appendAudit } from "@/services/audit";
 import { AppShell } from "@/components/app/app-shell";
 import { DemoTag } from "@/components/app/ui-kit";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/admin/catalogo")({ head: () => pageHead("
 function Page() {
   const { repo, state, update } = useDemo();
   const pct = state.settings.defaultDiscountPct;
-  const setItem = (id: string, patch: { priceCents?: number; active?: boolean }) => update((s) => ({ ...s, catalog: s.catalog.map((c) => (c.contentId === id ? { ...c, ...patch } : c)) }));
+  const setItem = (id: string, patch: { priceCents?: number; active?: boolean }) => update((s) => appendAudit({ ...s, catalog: s.catalog.map((c) => (c.contentId === id ? { ...c, ...patch } : c)) }, patch.priceCents !== undefined ? "preco" : "estado", id, patch.priceCents !== undefined ? `Preço para compras futuras: ${(patch.priceCents / 100).toFixed(2)} €` : `Catálogo: ${patch.active ? "à venda" : "fora do catálogo"}`, undefined, patch.priceCents !== undefined));
   return (
     <AppShell role="admin" title="Catálogo e preços" description="Preços fictícios editáveis localmente. Sem regras fiscais.">
       <div className="overflow-x-auto rounded-lg border bg-card"><Table><TableHeader><TableRow><TableHead>Conteúdo</TableHead><TableHead>Preço (€)</TableHead><TableHead>Com código −{pct}% <DemoTag /></TableHead><TableHead>Ativo</TableHead></TableRow></TableHeader>

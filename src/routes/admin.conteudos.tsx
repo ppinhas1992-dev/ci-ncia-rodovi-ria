@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import type { Content, LicenseCategory } from "@/domain/types";
 import { validateContent, type Errors } from "@/services/admin";
+import { appendAudit } from "@/services/audit";
 import { useDemo } from "@/services/demo-store";
 import { euro } from "@/services/repository";
 import { pageHead } from "@/lib/seo";
@@ -35,9 +36,11 @@ function Page() {
     setErr(e); if (Object.keys(e).length) return;
     const row: Content = { id: edit.id!, type: edit.type!, category: edit.category!, title: edit.title!.trim(), description: edit.description!.trim(), status: edit.status ?? "ativo", ...(edit.type === "manual" ? { pages: edit.pages! } : { durationMin: edit.durationMin! }) };
     const item = { contentId: row.id, priceCents: edit.priceCents!, active: row.status === "ativo" && !!edit.active };
-    update((s) => ({ ...s,
+    update((s) => { const prev = s.catalog.find((c) => c.contentId === row.id);
+      const changes = [edit.isNew ? "criado" : "metadados", `estado ${row.status}`, prev && prev.priceCents !== item.priceCents ? `preço ${(prev.priceCents / 100).toFixed(2)} → ${(item.priceCents / 100).toFixed(2)} € (compras futuras)` : "", `${item.active ? "à venda" : "fora do catálogo"}`].filter(Boolean).join(" · ");
+      return appendAudit({ ...s,
       contents: edit.isNew ? [...s.contents, row] : s.contents.map((c) => (c.id === row.id ? row : c)),
-      catalog: s.catalog.some((c) => c.contentId === row.id) ? s.catalog.map((c) => (c.contentId === row.id ? item : c)) : [...s.catalog, item] }));
+      catalog: s.catalog.some((c) => c.contentId === row.id) ? s.catalog.map((c) => (c.contentId === row.id ? item : c)) : [...s.catalog, item] }, "conteudo", row.id, changes); });
     toast.success("Conteúdo guardado localmente. Compradores mantêm o acesso."); setEdit(null);
   };
   return (

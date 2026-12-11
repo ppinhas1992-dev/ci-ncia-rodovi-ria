@@ -26,5 +26,5 @@
 ## v0.8
 - [x] Teste entre perfis (aula → avaliação → aluno → escola; transferência; fora do catálogo)
 - [x] Plano por competências com sugestões validadas pelo instrutor e vista do aluno
-- [ ] Modelos de avaliação configuráveis, relatórios de qualidade e auditoria simulada na administração
+- [x] Modelos de avaliação versionados, relatórios de qualidade (escola/admin) e auditoria simulada
 - [ ] Revisão adicional das migrações SQL (não feita nesta iteração)

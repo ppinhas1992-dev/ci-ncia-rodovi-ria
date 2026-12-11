@@ -50,3 +50,6 @@ use the editor.
 - Pedagogical plans live in DemoState.plans; rules (suggestions, transitions, student visibility) in services/plan.ts with tests. Why: suggestions are proposals only; students see items only after instructor validation.
 - COMPETENCY_CONTENTS is an illustrative demo mapping, never presented as an official programme; drafts and other categories are excluded.
 - e2e/integracao_perfis.py covers lesson → validation → student → school, transfer keeping sales, and off-catalogue access.
+- Evaluation templates (services/templates.ts) are append-only versions; evaluations store templateId+templateVersion and are never rewritten. Why: historical scores keep their original meaning.
+- Admin changes go through appendAudit (services/audit.ts): ids and summaries only, no PII; merge only folds rapid typing. It is a local simulation, not a real audit.
+- Quality reports (services/quality.ts) measure record completeness grouped by phase/category/template, never by instructor or student; flag n < 5.

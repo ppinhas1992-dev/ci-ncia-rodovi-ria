@@ -3,11 +3,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import * as mock from "@/data/mock";
 import type { AccessRight, CatalogItem, Evaluation, InstructorLink, PlatformSettings, PracticeRecord, Sale, School, User, Content } from "@/domain/types";
 import type { PlanItem } from "./plan";
+import { DEFAULT_TEMPLATES, type EvalTemplate } from "./templates";
+import type { AuditEntry } from "./audit";
 import { createRepository, type Repository } from "./repository";
 
 export interface DemoState {
   practices: PracticeRecord[];
   plans: PlanItem[];
+  templates: EvalTemplate[];
+  audit: AuditEntry[];
   schools: School[];
   users: User[];
   contents: Content[];
@@ -20,7 +24,7 @@ export interface DemoState {
 }
 
 const initialState = (): DemoState => ({
-  practices: [], plans: [], schools: mock.schools, users: mock.users, contents: mock.contents,
+  practices: [], plans: [], templates: DEFAULT_TEMPLATES, audit: [], schools: mock.schools, users: mock.users, contents: mock.contents,
   catalog: mock.catalog, accessRights: mock.accessRights, evaluations: mock.evaluations,
   instructorLinks: mock.instructorLinks, sales: mock.sales, settings: mock.initialSettings,
 });

@@ -15,7 +15,7 @@ export interface AccessRight { studentId: string; contentId: string; grantedAt: 
 
 export interface Competency { id: string; name: string; }
 export interface Lesson { id: string; studentId: string; instructorId: string; date: string; durationMin: number; topic: string; status: "agendada" | "realizada" | "cancelada"; }
-export interface Evaluation { id: string; lessonId?: string; studentId: string; instructorId: string; date: string; scores: Record<string, number>; overall: number; notes: string; nextPlan: string; }
+export interface Evaluation { id: string; lessonId?: string; studentId: string; instructorId: string; date: string; scores: Record<string, number>; overall: number; notes: string; nextPlan: string; templateId?: string; templateVersion?: number; phase?: string; }
 
 export interface DiscountCode { code: string; instructorId: string; discountPct: number; active: boolean; }
 /** Sale attribution is commercial: fixed at sale time, independent of later instructor changes. */

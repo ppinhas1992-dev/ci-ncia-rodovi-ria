@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { LicenseCategory, Role, User } from "@/domain/types";
 import { nextId, validateUser, type Errors } from "@/services/admin";
+import { appendAudit } from "@/services/audit";
 import { useDemo } from "@/services/demo-store";
 import { pageHead } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ function Page() {
     if (!edit) return; const e = validateUser(edit, state.users, edit.id); setErr(e); if (Object.keys(e).length) return;
     const r = edit.role ?? "aluno";
     const row: User = { id: edit.id ?? nextId(prefix[r], state.users), name: edit.name!.trim(), email: edit.email!.trim(), role: r, active: edit.active !== false, ...(r !== "admin" && edit.schoolId ? { schoolId: edit.schoolId } : {}), ...(r === "aluno" ? { category: edit.category ?? "B" } : {}) };
-    update((s) => ({ ...s, users: edit.id ? s.users.map((x) => (x.id === row.id ? row : x)) : [...s.users, row] }));
+    update((s) => appendAudit({ ...s, users: edit.id ? s.users.map((x) => (x.id === row.id ? row : x)) : [...s.users, row] }, "estado", row.id, edit.id ? `Utilizador editado (${row.role})${"active" in row ? ` · ${row.active === false ? "inativo" : "ativo"}` : ""}` : `Utilizador criado (${row.role})`));
     toast.success(edit.id ? "Utilizador atualizado (local)." : "Utilizador fictício criado (local)."); setEdit(null);
   };
   return (

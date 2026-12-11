@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { advanceCommission, downloadCsv, salesCsv, sinceDate, summarize } from "@/services/admin";
+import { appendAudit } from "@/services/audit";
 import { useDemo } from "@/services/demo-store";
 import { euro, fmtDate } from "@/services/repository";
 import { useLocalToday } from "@/hooks/use-local-today";
@@ -31,7 +32,7 @@ function Page() {
     && `${repo.contentById(s.contentId)?.title ?? ""} ${s.code ?? ""} ${repo.userById(s.studentId)?.name ?? ""}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => b.date.localeCompare(a.date));
   const t = summarize(list); const instructors = repo.users("instrutor");
-  const advance = (id: string) => { update((s) => ({ ...s, sales: s.sales.map((x) => (x.id === id ? advanceCommission(x) : x)) })); toast.success("Estado atualizado (simulação). Valor e atribuição mantidos."); };
+  const advance = (id: string) => { update((s) => { const cur = s.sales.find((x) => x.id === id); const nx = cur ? advanceCommission(cur) : undefined; return appendAudit({ ...s, sales: s.sales.map((x) => (x.id === id && nx ? nx : x)) }, "comissao", id, `Comissão: ${cur?.commissionStatus ?? "?"} → ${nx?.commissionStatus ?? "?"} (valor inalterado)`); }); toast.success("Estado atualizado (simulação). Valor e atribuição mantidos."); };
   return (
     <AppShell role="admin" title="Vendas e relatórios" description="Dados fictícios. Atribuição comercial e valores ficam fixos em cada venda."
       actions={<Button variant="outline" disabled={!list.length} onClick={() => { downloadCsv("vendas-agregadas-demo.csv", salesCsv(list)); toast.success("CSV agregado por mês, sem dados pessoais."); }}><Download />Exportar CSV agregado</Button>}>

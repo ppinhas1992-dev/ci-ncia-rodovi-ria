@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { appendAudit } from "@/services/audit";
 import { AppShell } from "@/components/app/app-shell";
 import { Section } from "@/components/app/ui-kit";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/admin/definicoes")({ head: () => pageHead
 
 function Page() {
   const { state, update, reset } = useDemo();
-  const set = (patch: Partial<typeof state.settings>) => update((s) => ({ ...s, settings: { ...s.settings, ...patch } }));
+  const set = (patch: Partial<typeof state.settings>) => update((s) => appendAudit({ ...s, settings: { ...s.settings, ...patch } }, "definicoes", Object.keys(patch).join(","), `Alterado: ${Object.entries(patch).map(([k, v]) => `${k}=${v}`).join(", ")} (compras futuras)`, undefined, true));
   return (
     <AppShell role="admin" title="Definições" description="Valores de exemplo guardados localmente. Afetam apenas novas vendas simuladas.">
       <div className="grid gap-4 lg:grid-cols-2">

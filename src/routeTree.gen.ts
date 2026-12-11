@@ -10,11 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AdminCatalogoRouteImport } from './routes/admin.catalogo'
 import { Route as AdminConteudosRouteImport } from './routes/admin.conteudos'
 import { Route as AdminDefinicoesRouteImport } from './routes/admin.definicoes'
 import { Route as AdminEscolasRouteImport } from './routes/admin.escolas'
+import { Route as AdminModelosRouteImport } from './routes/admin.modelos'
 import { Route as AdminPainelRouteImport } from './routes/admin.painel'
+import { Route as AdminQualidadeRouteImport } from './routes/admin.qualidade'
 import { Route as AdminUtilizadoresRouteImport } from './routes/admin.utilizadores'
 import { Route as AdminVendasRouteImport } from './routes/admin.vendas'
 import { Route as AlunoBibliotecaRouteImport } from './routes/aluno.biblioteca'
@@ -26,6 +29,7 @@ import { Route as AlunoVideosRouteImport } from './routes/aluno.videos'
 import { Route as EscolaAlunosRouteImport } from './routes/escola.alunos'
 import { Route as EscolaInstrutoresRouteImport } from './routes/escola.instrutores'
 import { Route as EscolaPainelRouteImport } from './routes/escola.painel'
+import { Route as EscolaQualidadeRouteImport } from './routes/escola.qualidade'
 import { Route as InstrutorAlunosRouteImport } from './routes/instrutor.alunos'
 import { Route as InstrutorAvaliacaoRouteImport } from './routes/instrutor.avaliacao'
 import { Route as InstrutorComercialRouteImport } from './routes/instrutor.comercial'
@@ -37,6 +41,11 @@ import { Route as InstrutorAlunoIdRouteImport } from './routes/instrutor.aluno.$
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAuditoriaRoute = AdminAuditoriaRouteImport.update({
+  id: '/admin/auditoria',
+  path: '/admin/auditoria',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCatalogoRoute = AdminCatalogoRouteImport.update({
@@ -59,9 +68,19 @@ const AdminEscolasRoute = AdminEscolasRouteImport.update({
   path: '/admin/escolas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminModelosRoute = AdminModelosRouteImport.update({
+  id: '/admin/modelos',
+  path: '/admin/modelos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminPainelRoute = AdminPainelRouteImport.update({
   id: '/admin/painel',
   path: '/admin/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminQualidadeRoute = AdminQualidadeRouteImport.update({
+  id: '/admin/qualidade',
+  path: '/admin/qualidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminUtilizadoresRoute = AdminUtilizadoresRouteImport.update({
@@ -119,6 +138,11 @@ const EscolaPainelRoute = EscolaPainelRouteImport.update({
   path: '/escola/painel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EscolaQualidadeRoute = EscolaQualidadeRouteImport.update({
+  id: '/escola/qualidade',
+  path: '/escola/qualidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstrutorAlunosRoute = InstrutorAlunosRouteImport.update({
   id: '/instrutor/alunos',
   path: '/instrutor/alunos',
@@ -157,11 +181,14 @@ const InstrutorAlunoIdRoute = InstrutorAlunoIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/catalogo': typeof AdminCatalogoRoute
   '/admin/conteudos': typeof AdminConteudosRoute
   '/admin/definicoes': typeof AdminDefinicoesRoute
   '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/modelos': typeof AdminModelosRoute
   '/admin/painel': typeof AdminPainelRoute
+  '/admin/qualidade': typeof AdminQualidadeRoute
   '/admin/utilizadores': typeof AdminUtilizadoresRoute
   '/admin/vendas': typeof AdminVendasRoute
   '/aluno/biblioteca': typeof AlunoBibliotecaRoute
@@ -173,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/escola/alunos': typeof EscolaAlunosRoute
   '/escola/instrutores': typeof EscolaInstrutoresRoute
   '/escola/painel': typeof EscolaPainelRoute
+  '/escola/qualidade': typeof EscolaQualidadeRoute
   '/instrutor/alunos': typeof InstrutorAlunosRoute
   '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
   '/instrutor/comercial': typeof InstrutorComercialRoute
@@ -183,11 +211,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/catalogo': typeof AdminCatalogoRoute
   '/admin/conteudos': typeof AdminConteudosRoute
   '/admin/definicoes': typeof AdminDefinicoesRoute
   '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/modelos': typeof AdminModelosRoute
   '/admin/painel': typeof AdminPainelRoute
+  '/admin/qualidade': typeof AdminQualidadeRoute
   '/admin/utilizadores': typeof AdminUtilizadoresRoute
   '/admin/vendas': typeof AdminVendasRoute
   '/aluno/biblioteca': typeof AlunoBibliotecaRoute
@@ -199,6 +230,7 @@ export interface FileRoutesByTo {
   '/escola/alunos': typeof EscolaAlunosRoute
   '/escola/instrutores': typeof EscolaInstrutoresRoute
   '/escola/painel': typeof EscolaPainelRoute
+  '/escola/qualidade': typeof EscolaQualidadeRoute
   '/instrutor/alunos': typeof InstrutorAlunosRoute
   '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
   '/instrutor/comercial': typeof InstrutorComercialRoute
@@ -210,11 +242,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/catalogo': typeof AdminCatalogoRoute
   '/admin/conteudos': typeof AdminConteudosRoute
   '/admin/definicoes': typeof AdminDefinicoesRoute
   '/admin/escolas': typeof AdminEscolasRoute
+  '/admin/modelos': typeof AdminModelosRoute
   '/admin/painel': typeof AdminPainelRoute
+  '/admin/qualidade': typeof AdminQualidadeRoute
   '/admin/utilizadores': typeof AdminUtilizadoresRoute
   '/admin/vendas': typeof AdminVendasRoute
   '/aluno/biblioteca': typeof AlunoBibliotecaRoute
@@ -226,6 +261,7 @@ export interface FileRoutesById {
   '/escola/alunos': typeof EscolaAlunosRoute
   '/escola/instrutores': typeof EscolaInstrutoresRoute
   '/escola/painel': typeof EscolaPainelRoute
+  '/escola/qualidade': typeof EscolaQualidadeRoute
   '/instrutor/alunos': typeof InstrutorAlunosRoute
   '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
   '/instrutor/comercial': typeof InstrutorComercialRoute
@@ -238,11 +274,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin/auditoria'
     | '/admin/catalogo'
     | '/admin/conteudos'
     | '/admin/definicoes'
     | '/admin/escolas'
+    | '/admin/modelos'
     | '/admin/painel'
+    | '/admin/qualidade'
     | '/admin/utilizadores'
     | '/admin/vendas'
     | '/aluno/biblioteca'
@@ -254,6 +293,7 @@ export interface FileRouteTypes {
     | '/escola/alunos'
     | '/escola/instrutores'
     | '/escola/painel'
+    | '/escola/qualidade'
     | '/instrutor/alunos'
     | '/instrutor/avaliacao'
     | '/instrutor/comercial'
@@ -264,11 +304,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin/auditoria'
     | '/admin/catalogo'
     | '/admin/conteudos'
     | '/admin/definicoes'
     | '/admin/escolas'
+    | '/admin/modelos'
     | '/admin/painel'
+    | '/admin/qualidade'
     | '/admin/utilizadores'
     | '/admin/vendas'
     | '/aluno/biblioteca'
@@ -280,6 +323,7 @@ export interface FileRouteTypes {
     | '/escola/alunos'
     | '/escola/instrutores'
     | '/escola/painel'
+    | '/escola/qualidade'
     | '/instrutor/alunos'
     | '/instrutor/avaliacao'
     | '/instrutor/comercial'
@@ -290,11 +334,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin/auditoria'
     | '/admin/catalogo'
     | '/admin/conteudos'
     | '/admin/definicoes'
     | '/admin/escolas'
+    | '/admin/modelos'
     | '/admin/painel'
+    | '/admin/qualidade'
     | '/admin/utilizadores'
     | '/admin/vendas'
     | '/aluno/biblioteca'
@@ -306,6 +353,7 @@ export interface FileRouteTypes {
     | '/escola/alunos'
     | '/escola/instrutores'
     | '/escola/painel'
+    | '/escola/qualidade'
     | '/instrutor/alunos'
     | '/instrutor/avaliacao'
     | '/instrutor/comercial'
@@ -317,11 +365,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminAuditoriaRoute: typeof AdminAuditoriaRoute
   AdminCatalogoRoute: typeof AdminCatalogoRoute
   AdminConteudosRoute: typeof AdminConteudosRoute
   AdminDefinicoesRoute: typeof AdminDefinicoesRoute
   AdminEscolasRoute: typeof AdminEscolasRoute
+  AdminModelosRoute: typeof AdminModelosRoute
   AdminPainelRoute: typeof AdminPainelRoute
+  AdminQualidadeRoute: typeof AdminQualidadeRoute
   AdminUtilizadoresRoute: typeof AdminUtilizadoresRoute
   AdminVendasRoute: typeof AdminVendasRoute
   AlunoBibliotecaRoute: typeof AlunoBibliotecaRoute
@@ -333,6 +384,7 @@ export interface RootRouteChildren {
   EscolaAlunosRoute: typeof EscolaAlunosRoute
   EscolaInstrutoresRoute: typeof EscolaInstrutoresRoute
   EscolaPainelRoute: typeof EscolaPainelRoute
+  EscolaQualidadeRoute: typeof EscolaQualidadeRoute
   InstrutorAlunosRoute: typeof InstrutorAlunosRoute
   InstrutorAvaliacaoRoute: typeof InstrutorAvaliacaoRoute
   InstrutorComercialRoute: typeof InstrutorComercialRoute
@@ -349,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/auditoria': {
+      id: '/admin/auditoria'
+      path: '/admin/auditoria'
+      fullPath: '/admin/auditoria'
+      preLoaderRoute: typeof AdminAuditoriaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/catalogo': {
@@ -379,11 +438,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEscolasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/modelos': {
+      id: '/admin/modelos'
+      path: '/admin/modelos'
+      fullPath: '/admin/modelos'
+      preLoaderRoute: typeof AdminModelosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/painel': {
       id: '/admin/painel'
       path: '/admin/painel'
       fullPath: '/admin/painel'
       preLoaderRoute: typeof AdminPainelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/qualidade': {
+      id: '/admin/qualidade'
+      path: '/admin/qualidade'
+      fullPath: '/admin/qualidade'
+      preLoaderRoute: typeof AdminQualidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/utilizadores': {
@@ -463,6 +536,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EscolaPainelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/escola/qualidade': {
+      id: '/escola/qualidade'
+      path: '/escola/qualidade'
+      fullPath: '/escola/qualidade'
+      preLoaderRoute: typeof EscolaQualidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/instrutor/alunos': {
       id: '/instrutor/alunos'
       path: '/instrutor/alunos'
@@ -517,11 +597,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminAuditoriaRoute: AdminAuditoriaRoute,
   AdminCatalogoRoute: AdminCatalogoRoute,
   AdminConteudosRoute: AdminConteudosRoute,
   AdminDefinicoesRoute: AdminDefinicoesRoute,
   AdminEscolasRoute: AdminEscolasRoute,
+  AdminModelosRoute: AdminModelosRoute,
   AdminPainelRoute: AdminPainelRoute,
+  AdminQualidadeRoute: AdminQualidadeRoute,
   AdminUtilizadoresRoute: AdminUtilizadoresRoute,
   AdminVendasRoute: AdminVendasRoute,
   AlunoBibliotecaRoute: AlunoBibliotecaRoute,
@@ -533,6 +616,7 @@ const rootRouteChildren: RootRouteChildren = {
   EscolaAlunosRoute: EscolaAlunosRoute,
   EscolaInstrutoresRoute: EscolaInstrutoresRoute,
   EscolaPainelRoute: EscolaPainelRoute,
+  EscolaQualidadeRoute: EscolaQualidadeRoute,
   InstrutorAlunosRoute: InstrutorAlunosRoute,
   InstrutorAvaliacaoRoute: InstrutorAvaliacaoRoute,
   InstrutorComercialRoute: InstrutorComercialRoute,

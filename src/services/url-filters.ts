@@ -3,7 +3,7 @@ import { z } from "zod";
 
 // The router parses "30" as a number, so numbers are accepted and turned back into strings.
 const param = z.preprocess((v) => (typeof v === "number" ? String(v) : v), z.string().optional()).catch(undefined);
-export const filterSearch = z.object({ periodo: param, escola: param, categoria: param, estado: param, instrutor: param, q: param });
+export const filterSearch = z.object({ periodo: param, escola: param, categoria: param, estado: param, instrutor: param, q: param, grupo: param });
 export type FilterSearch = z.infer<typeof filterSearch>;
 export const CATEGORY_KEYS = ["todas", "A", "B", "C"] as const;
 
