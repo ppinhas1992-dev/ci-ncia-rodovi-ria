@@ -28,3 +28,7 @@
 - [x] Plano por competências com sugestões validadas pelo instrutor e vista do aluno
 - [x] Modelos de avaliação versionados, relatórios de qualidade (escola/admin) e auditoria simulada
 - [ ] Revisão adicional das migrações SQL (não feita nesta iteração)
+- [x] Revisão SQL offline: 0003 modelos/planos, 40 verificações locais
+- [x] Acessibilidade medida com axe em 18 rotas: contraste, nome do botão de perfil, cabeçalho de tabela vazio, landmark main, atalho de salto primeiro no teclado, botão fechar menu 44 px. Restam avisos benignos: atalho de salto fora de landmark e marca de água decorativa no leitor.
+- [ ] Adaptadores de autenticação/sincronização com simulação de indisponibilidade (não feito)
+- [ ] Teste com leitor de ecrã real (não disponível no ambiente)

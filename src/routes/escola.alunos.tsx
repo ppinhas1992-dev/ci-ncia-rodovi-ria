@@ -38,7 +38,7 @@ function Page() {
         <Select value={cat} onValueChange={setCat}><SelectTrigger aria-label="Filtrar por categoria"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="todas">Todas</SelectItem><SelectItem value="A">Cat. A</SelectItem><SelectItem value="B">Cat. B</SelectItem><SelectItem value="C">Cat. C</SelectItem></SelectContent></Select>
       </div>
       {list.length === 0 ? <EmptyState icon={Users} title="Nenhum aluno corresponde aos filtros" /> : (
-        <div className="overflow-x-auto rounded-lg border bg-card"><Table><TableHeader><TableRow><TableHead>Aluno</TableHead><TableHead>Cat.</TableHead><TableHead>Instrutor atual</TableHead><TableHead className="hidden sm:table-cell">Aulas / avaliações</TableHead><TableHead /></TableRow></TableHeader>
+        <div className="overflow-x-auto rounded-lg border bg-card"><Table><TableHeader><TableRow><TableHead>Aluno</TableHead><TableHead>Cat.</TableHead><TableHead>Instrutor atual</TableHead><TableHead className="hidden sm:table-cell">Aulas / avaliações</TableHead><TableHead><span className="sr-only">Ações</span></TableHead></TableRow></TableHeader>
           <TableBody>{list.map((s) => (
             <TableRow key={s.id}><TableCell className="font-medium">{s.name}</TableCell><TableCell>{s.category}</TableCell>
               <TableCell><Select value={repo.currentLink(s.id)?.instructorId ?? ""} onValueChange={(v) => reassign(s.id, v)}><SelectTrigger className="w-44" aria-label={`Instrutor de ${s.name}`}><SelectValue placeholder="Sem instrutor" /></SelectTrigger><SelectContent>{instructors.map((i) => <SelectItem key={i.id} value={i.id}>{i.name}</SelectItem>)}</SelectContent></Select></TableCell>

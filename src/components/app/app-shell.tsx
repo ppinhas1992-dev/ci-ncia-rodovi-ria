@@ -75,21 +75,23 @@ export function AppShell({ role, title, description, actions, children }: { role
   const initials = (user?.name ?? "?").split(" ").map((p) => p[0]).join("").slice(0, 2);
   return (
     <div className="flex min-h-screen w-full bg-background">
-      <aside className="hidden w-64 shrink-0 bg-sidebar lg:block"><div className="sticky top-0 h-screen overflow-y-auto"><SidebarBody role={role} /></div></aside>
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-md">Saltar para o conteúdo</a>
+      <aside className="[--brand-accent:oklch(0.8_0.11_245)] hidden w-64 shrink-0 bg-sidebar lg:block"><div className="sticky top-0 h-screen overflow-y-auto"><SidebarBody role={role} /></div></aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdrop-blur sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 lg:hidden" aria-label="Abrir menu completo"><Menu /></Button></SheetTrigger>
-            <SheetContent side="left" className="w-72 bg-sidebar p-0"><SheetTitle className="sr-only">Menu</SheetTitle><SidebarBody role={role} onNavigate={() => setOpen(false)} /></SheetContent>
+            <SheetContent side="left" className="w-72 bg-sidebar p-0 [--brand-accent:oklch(0.8_0.11_245)] [&>button]:text-sidebar-foreground"><SheetTitle className="sr-only">Menu</SheetTitle><SidebarBody role={role} onNavigate={() => setOpen(false)} /></SheetContent>
           </Sheet>
           <Link to="/" className="text-base lg:hidden"><Wordmark /></Link>
           <span className="ml-1 hidden rounded-full border border-warning/40 bg-warning/15 px-2 py-0.5 text-xs font-medium text-warning-foreground sm:inline">Protótipo demonstrativo</span>
           <div className="ml-auto">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="gap-2 px-2" aria-label="Perfil e troca de área">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{initials}</span>
+                <Button variant="ghost" className="gap-2 px-2" >
+                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{initials}</span>
                   <span className="hidden text-left text-sm leading-tight sm:block"><span className="block font-medium">{user?.name}</span><span className="block text-xs text-muted-foreground">{roleLabel[role]} (demo)</span></span>
+                  <span className="sr-only sm:hidden">{user?.name}</span><span className="sr-only"> · perfil e troca de área</span>
                   <ChevronDown className="h-4 w-4 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
@@ -105,7 +107,6 @@ export function AppShell({ role, title, description, actions, children }: { role
             </DropdownMenu>
           </div>
         </header>
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-md">Saltar para o conteúdo</a>
         <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6 lg:py-8">
           <div className="mb-6 grid gap-3 sm:flex sm:items-end sm:justify-between">
             <div className="min-w-0"><h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>

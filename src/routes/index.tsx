@@ -18,7 +18,7 @@ const profiles = [
 
 function Index() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-sidebar text-sidebar-foreground">
+    <main className="relative min-h-screen overflow-hidden bg-sidebar text-sidebar-foreground [--brand-accent:oklch(0.8_0.11_245)]">
       <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[46rem] -translate-x-1/2 rounded-full bg-brand-accent/15 blur-3xl" />
       <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col px-5 py-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-3">
@@ -68,6 +68,6 @@ function Index() {
           Projeto independente do site cienciarodoviaria.pt.
         </p>
       </div>
-    </div>
+    </main>
   );
 }
