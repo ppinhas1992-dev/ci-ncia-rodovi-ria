@@ -7,6 +7,7 @@ nem a segurança foi validada em produção. O protótipo continua em modo demon
 - `db/migrations/0000_auth_shim.sql` — só para testes isolados: `app.uid()` lê `request.jwt.claim.sub`; papéis `app_authenticated` e `app_service`.
 - `db/migrations/0001_schema.sql` — organizações, escolas, perfis, pertenças por escola, papéis de plataforma, vínculo aluno‑instrutor temporal, aulas, avaliações e notas, consentimentos GPS, sessões, pontos e observações, conteúdos e versões, preços com validade, códigos, vendas, linhas de venda com snapshots (preço de tabela, desconto, montante, instrutor atribuído, comissão), eventos de comissão, direitos de acesso, auditoria.
 - `db/migrations/0002_rls.sql` — RLS forçada em todas as tabelas, negação por omissão, funções auxiliares `security definer` com `search_path` fixo, imutabilidade (vendas, linhas, avaliações, auditoria, eventos de comissão; vínculos não se apagam), auditoria por trigger, retenção GPS.
+- `db/migrations/0003_templates_plans.sql` — modelos de avaliação com versões imutáveis (só administração de plataforma publica), avaliações ligadas a id+versão do modelo, notas obrigatoriamente dentro da versão, itens de plano pedagógico (aluno só vê itens validados; só o instrutor atual escreve; validação sempre em nome próprio).
 - `db/tests/*.sql` + `db/run-local-tests.sh` — testes de isolamento a correr **apenas** numa base PostgreSQL temporária local.
 
 ### Resultado verificado (11/12/2026, PostgreSQL 16 local temporário)
@@ -14,6 +15,7 @@ nem a segurança foi validada em produção. O protótipo continua em modo demon
 sem autoatribuição de papéis; direção não gere outra escola; transferência mantém o instrutor da venda e o histórico;
 linha de venda imutável; chave do ficheiro ilegível; instrutor antigo perde acesso ao aluno mas mantém a sua comissão;
 GPS só com consentimento válido, sem observações durante a condução, direção sem acesso a pontos, retenção apaga pontos expirados.
+Revisão v0.8 (11/12/2026): +14 verificações em `0003` — 40 no total passaram. O `initdb` do sistema estava avariado (faltava `dict_snowball`); usou‑se PostgreSQL 16.16 via Nix, como utilizador sem privilégios e ambiente limpo (`env -i`) para garantir que nenhuma variável `PG*` aponta para uma base real.
 Um erro real foi encontrado e corrigido nos testes: políticas que consultavam tabelas protegidas por outra RLS (perfis, consentimentos).
 
 ## Ambiente alvo e pré‑requisitos
