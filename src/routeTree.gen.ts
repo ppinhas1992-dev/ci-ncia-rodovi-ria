@@ -27,6 +27,7 @@ import { Route as AlunoPainelRouteImport } from './routes/aluno.painel'
 import { Route as AlunoTestesRouteImport } from './routes/aluno.testes'
 import { Route as AlunoVideosRouteImport } from './routes/aluno.videos'
 import { Route as EscolaAlunosRouteImport } from './routes/escola.alunos'
+import { Route as EscolaImportarRouteImport } from './routes/escola.importar'
 import { Route as EscolaInstrutoresRouteImport } from './routes/escola.instrutores'
 import { Route as EscolaPainelRouteImport } from './routes/escola.painel'
 import { Route as EscolaQualidadeRouteImport } from './routes/escola.qualidade'
@@ -128,6 +129,11 @@ const EscolaAlunosRoute = EscolaAlunosRouteImport.update({
   path: '/escola/alunos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EscolaImportarRoute = EscolaImportarRouteImport.update({
+  id: '/escola/importar',
+  path: '/escola/importar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EscolaInstrutoresRoute = EscolaInstrutoresRouteImport.update({
   id: '/escola/instrutores',
   path: '/escola/instrutores',
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/aluno/testes': typeof AlunoTestesRoute
   '/aluno/videos': typeof AlunoVideosRoute
   '/escola/alunos': typeof EscolaAlunosRoute
+  '/escola/importar': typeof EscolaImportarRoute
   '/escola/instrutores': typeof EscolaInstrutoresRoute
   '/escola/painel': typeof EscolaPainelRoute
   '/escola/qualidade': typeof EscolaQualidadeRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/aluno/testes': typeof AlunoTestesRoute
   '/aluno/videos': typeof AlunoVideosRoute
   '/escola/alunos': typeof EscolaAlunosRoute
+  '/escola/importar': typeof EscolaImportarRoute
   '/escola/instrutores': typeof EscolaInstrutoresRoute
   '/escola/painel': typeof EscolaPainelRoute
   '/escola/qualidade': typeof EscolaQualidadeRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/aluno/testes': typeof AlunoTestesRoute
   '/aluno/videos': typeof AlunoVideosRoute
   '/escola/alunos': typeof EscolaAlunosRoute
+  '/escola/importar': typeof EscolaImportarRoute
   '/escola/instrutores': typeof EscolaInstrutoresRoute
   '/escola/painel': typeof EscolaPainelRoute
   '/escola/qualidade': typeof EscolaQualidadeRoute
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/aluno/testes'
     | '/aluno/videos'
     | '/escola/alunos'
+    | '/escola/importar'
     | '/escola/instrutores'
     | '/escola/painel'
     | '/escola/qualidade'
@@ -321,6 +331,7 @@ export interface FileRouteTypes {
     | '/aluno/testes'
     | '/aluno/videos'
     | '/escola/alunos'
+    | '/escola/importar'
     | '/escola/instrutores'
     | '/escola/painel'
     | '/escola/qualidade'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/aluno/testes'
     | '/aluno/videos'
     | '/escola/alunos'
+    | '/escola/importar'
     | '/escola/instrutores'
     | '/escola/painel'
     | '/escola/qualidade'
@@ -382,6 +394,7 @@ export interface RootRouteChildren {
   AlunoTestesRoute: typeof AlunoTestesRoute
   AlunoVideosRoute: typeof AlunoVideosRoute
   EscolaAlunosRoute: typeof EscolaAlunosRoute
+  EscolaImportarRoute: typeof EscolaImportarRoute
   EscolaInstrutoresRoute: typeof EscolaInstrutoresRoute
   EscolaPainelRoute: typeof EscolaPainelRoute
   EscolaQualidadeRoute: typeof EscolaQualidadeRoute
@@ -522,6 +535,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EscolaAlunosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/escola/importar': {
+      id: '/escola/importar'
+      path: '/escola/importar'
+      fullPath: '/escola/importar'
+      preLoaderRoute: typeof EscolaImportarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/escola/instrutores': {
       id: '/escola/instrutores'
       path: '/escola/instrutores'
@@ -614,6 +634,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlunoTestesRoute: AlunoTestesRoute,
   AlunoVideosRoute: AlunoVideosRoute,
   EscolaAlunosRoute: EscolaAlunosRoute,
+  EscolaImportarRoute: EscolaImportarRoute,
   EscolaInstrutoresRoute: EscolaInstrutoresRoute,
   EscolaPainelRoute: EscolaPainelRoute,
   EscolaQualidadeRoute: EscolaQualidadeRoute,

@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Building2, ClipboardCheck, GraduationCap, History, LayoutDashboard, Library, PlayCircle, Settings, ShoppingBag, Tags, Users, Wallet, type LucideIcon, GaugeCircle } from "lucide-react";
+import { BarChart3, BookOpen, Building2, ClipboardCheck, GraduationCap, History, LayoutDashboard, Library, PlayCircle, Settings, ShoppingBag, Tags, Users, Wallet, type LucideIcon, GaugeCircle, Upload } from "lucide-react";
 import type { Role } from "@/domain/types";
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; }
@@ -25,6 +25,7 @@ export const navByRole: Record<Role, NavItem[]> = {
     { to: "/escola/instrutores", label: "Instrutores", icon: GraduationCap },
     { to: "/escola/alunos", label: "Alunos", icon: Users },
     { to: "/escola/qualidade", label: "Qualidade pedagógica", icon: GaugeCircle },
+    { to: "/escola/importar", label: "Importar horários", icon: Upload },
   ],
   admin: [
     { to: "/admin/painel", label: "Painel global", icon: LayoutDashboard },

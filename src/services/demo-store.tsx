@@ -1,7 +1,7 @@
 // Local demo state (in-memory + localStorage). Swap for API-backed repositories in production.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import * as mock from "@/data/mock";
-import type { AccessRight, CatalogItem, Evaluation, InstructorLink, PlatformSettings, PracticeRecord, Sale, School, User, Content } from "@/domain/types";
+import type { Lesson, AccessRight, CatalogItem, Evaluation, InstructorLink, PlatformSettings, PracticeRecord, Sale, School, User, Content } from "@/domain/types";
 import type { PlanItem } from "./plan";
 import { DEFAULT_TEMPLATES, type EvalTemplate } from "./templates";
 import type { AuditEntry } from "./audit";
@@ -12,6 +12,8 @@ export interface DemoState {
   plans: PlanItem[];
   templates: EvalTemplate[];
   audit: AuditEntry[];
+  /** Lessons created via the simulated schedule import (kept apart from the demo lessons). */
+  importedLessons: (Lesson & { externalId: string })[];
   schools: School[];
   users: User[];
   contents: Content[];
@@ -24,7 +26,7 @@ export interface DemoState {
 }
 
 const initialState = (): DemoState => ({
-  practices: [], plans: [], templates: DEFAULT_TEMPLATES, audit: [], schools: mock.schools, users: mock.users, contents: mock.contents,
+  practices: [], plans: [], templates: DEFAULT_TEMPLATES, audit: [], importedLessons: [], schools: mock.schools, users: mock.users, contents: mock.contents,
   catalog: mock.catalog, accessRights: mock.accessRights, evaluations: mock.evaluations,
   instructorLinks: mock.instructorLinks, sales: mock.sales, settings: mock.initialSettings,
 });

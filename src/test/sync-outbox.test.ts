@@ -1,35 +1,48 @@
 import { describe, expect, it } from "vitest";
-import { backoffMs, demoAuthPort, enqueue, flush, MAX_ATTEMPTS, type SyncPort } from "@/services/sync-outbox";
+import { backoffMs, createFlusher, demoAuthPort, enqueue, flush, MAX_ATTEMPTS, MAX_ITEMS, requeue, TTL_MS, type OutboxItem, type SyncPort } from "@/services/sync-outbox";
 
-const fakeServer = () => { const seen = new Set<string>(); let down = false; let throwNext = false;
-  const port: SyncPort = { async send(i) { if (throwNext) { throwNext = false; throw new Error("timeout"); } if (down) return { ok: false, retryable: true, error: "503" }; seen.add(i.key); return { ok: true }; } };
-  return { port, seen, setDown: (v: boolean) => { down = v; }, throwOnce: () => { throwNext = true; } }; };
+const A = { schoolId: "e1", sessionId: "sA" }; const B = { schoolId: "e2", sessionId: "sB" };
+const ok: SyncPort = { async send() { return { ok: true }; } };
+const down: SyncPort = { async send() { return { ok: false, retryable: true, error: "503" }; } };
+const q = (key: string, scope = A, now = 0, box: OutboxItem[] = []) => enqueue(box, "evaluation", key, {}, scope, now).box;
 
-describe("fila de sincronização offline", () => {
-  it("enfileirar é idempotente", () => {
-    const b = enqueue(enqueue([], "evaluation", "av-1", {}, 0), "evaluation", "av-1", {}, 0);
-    expect(b).toHaveLength(1);
+describe("fila offline", () => {
+  it("enfileirar é idempotente e tem limite", () => {
+    expect(q("k", A, 0, q("k"))).toHaveLength(1);
+    let box: OutboxItem[] = []; for (let i = 0; i < MAX_ITEMS; i++) box = q(`k${i}`, A, 0, box);
+    expect(enqueue(box, "plan", "extra", {}, A, 0).error).toMatch(/Fila cheia/);
   });
-  it("indisponibilidade mantém itens e recupera depois do backoff", async () => {
-    const s = fakeServer(); s.setDown(true);
-    let r = await flush(enqueue([], "evaluation", "av-1", {}, 0), s.port, 0);
-    expect(r.box[0]).toMatchObject({ attempts: 1, lastError: "503", nextAt: backoffMs(1) });
-    s.setDown(false);
-    r = await flush(r.box, s.port, 1000); expect(r.sent).toEqual([]); // ainda em espera
-    r = await flush(r.box, s.port, backoffMs(1)); expect(r.sent).toEqual(["av-1"]); expect(r.box).toEqual([]);
+  it("indisponibilidade: repete com backoff e recupera", async () => {
+    let r = await flush(q("k"), down, 0, A);
+    expect(r.box[0]).toMatchObject({ attempts: 1, status: "pendente", nextAt: backoffMs(1) });
+    r = await flush(r.box, ok, 1000, A); expect(r.sent).toEqual([]);
+    r = await flush(r.box, ok, backoffMs(1), A); expect(r.sent).toEqual(["k"]); expect(r.box).toEqual([]);
   });
-  it("exceção de rede é tratada como repetível", async () => {
-    const s = fakeServer(); s.throwOnce();
-    const r = await flush(enqueue([], "plan", "p-1", {}, 0), s.port, 0);
-    expect(r.box[0]?.lastError).toBe("timeout");
-  });
-  it("rejeição permanente ou tentativas esgotadas vão para revisão", async () => {
+  it("rejeição permanente e tentativas esgotadas ficam preservadas para revisão", async () => {
     const reject: SyncPort = { async send() { return { ok: false, retryable: false, error: "403" }; } };
-    expect((await flush(enqueue([], "plan", "p-2", {}, 0), reject, 0)).failed).toHaveLength(1);
-    const down: SyncPort = { async send() { return { ok: false, retryable: true, error: "503" }; } };
-    let box = enqueue([], "plan", "p-3", {}, 0); let failed = 0;
-    for (let t = 0; t < MAX_ATTEMPTS; t++) { const r = await flush(box, down, 10 ** 9 * (t + 1)); box = r.box; failed += r.failed.length; }
-    expect(failed).toBe(1); expect(box).toEqual([]);
+    expect((await flush(q("k"), reject, 0, A)).box[0]).toMatchObject({ status: "revisao", lastError: "403" });
+    let box = q("k2"); for (let t = 1; t <= MAX_ATTEMPTS + 2; t++) box = (await flush(box, down, 10 ** 6 * t, A)).box;
+    expect(box[0]).toMatchObject({ status: "revisao", attempts: MAX_ATTEMPTS });
+    expect((await flush(box, ok, 10 ** 9, A)).sent).toEqual([]); // revisão nunca é reenviada sozinha
+    expect((await flush(requeue(box, "k2", 10 ** 9), ok, 10 ** 9, A)).sent).toEqual(["k2"]);
+  });
+  it("itens expirados passam a revisão, não desaparecem", async () => {
+    const r = await flush(q("k"), ok, TTL_MS + 1, A);
+    expect(r.sent).toEqual([]); expect(r.box[0]).toMatchObject({ status: "revisao", lastError: "expirado" });
+  });
+  it("segregação: só envia itens da sessão/escola atual", async () => {
+    const box = q("b", B, 0, q("a"));
+    const r = await flush(box, ok, 0, A);
+    expect(r.sent).toEqual(["a"]); expect(r.box.map((i) => i.key)).toEqual(["b"]);
+  });
+  it("concorrência: flushes simultâneos não enviam duas vezes e preservam itens novos", async () => {
+    let store = q("k1"); const calls: string[] = []; let release!: () => void; const gate = new Promise<void>((r) => { release = r; });
+    const slow: SyncPort = { async send(i) { calls.push(i.key); await gate; return { ok: true }; } };
+    const f = createFlusher(() => store, (b) => { store = b; }, slow, () => A, () => 0);
+    const p1 = f(); const p2 = f(); expect(p1).toBe(p2);
+    store = q("k2", A, 0, store); // chega durante o envio
+    release(); await p1;
+    expect(calls).toEqual(["k1"]); expect(store.map((i) => i.key)).toEqual(["k2"]);
   });
   it("adaptador demo nunca devolve sessão", async () => { expect(await demoAuthPort.currentSession()).toBeNull(); });
 });

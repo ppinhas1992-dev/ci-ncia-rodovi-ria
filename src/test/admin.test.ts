@@ -24,7 +24,7 @@ describe("Administração", () => {
     const csv = salesCsv(mock.sales); expect(csv).not.toMatch(/Inês|exemplo\.invalid|s1|i1/);
   });
   it("conteúdo fora do catálogo mantém acesso; rascunho fica oculto ao aluno", () => {
-    const base = { practices: [], plans: [], templates: [], audit: [], schools: mock.schools, users: mock.users, contents: mock.contents.map((c) => c.id === "v-b3" ? { ...c, status: "rascunho" as const } : c), catalog: mock.catalog.map((c) => ({ ...c, active: false })), accessRights: mock.accessRights, evaluations: [], instructorLinks: mock.instructorLinks, sales: mock.sales, settings: mock.initialSettings };
+    const base = { practices: [], plans: [], templates: [], audit: [], importedLessons: [], schools: mock.schools, users: mock.users, contents: mock.contents.map((c) => c.id === "v-b3" ? { ...c, status: "rascunho" as const } : c), catalog: mock.catalog.map((c) => ({ ...c, active: false })), accessRights: mock.accessRights, evaluations: [], instructorLinks: mock.instructorLinks, sales: mock.sales, settings: mock.initialSettings };
     const repo = createRepository(base);
     expect(repo.hasAccess("s1", "m-b")).toBe(true); expect(repo.contents().some((c) => c.id === "m-b")).toBe(true);
     expect(repo.contents().some((c) => c.id === "v-b3")).toBe(false);
