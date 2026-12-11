@@ -35,3 +35,4 @@ use the editor.
 - Real GPS requires a separately reviewed provider, lesson-scoped consent, privacy/retention validation and native offline/background tests; no geolocation calls in this prototype.
 
 - School area: metrics derive only from demo data/local state, show sample size and "sem dados"; no rankings or performance judgments. CSV export is aggregated by competency, no personal or location data.
+- Admin area: schools/users/contents are editable copies in DemoState read through the repository; repo.contents() hides drafts from students, repo.allContents() is admin-only. Validation and commission transitions live in services/admin.ts with tests; never delete history or revoke accessRights when deactivating.

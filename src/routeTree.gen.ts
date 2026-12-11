@@ -30,6 +30,7 @@ import { Route as InstrutorAlunosRouteImport } from './routes/instrutor.alunos'
 import { Route as InstrutorAvaliacaoRouteImport } from './routes/instrutor.avaliacao'
 import { Route as InstrutorComercialRouteImport } from './routes/instrutor.comercial'
 import { Route as InstrutorPainelRouteImport } from './routes/instrutor.painel'
+import { Route as AdminEscolaIdRouteImport } from './routes/admin.escola.$id'
 import { Route as AlunoLeitorIdRouteImport } from './routes/aluno.leitor.$id'
 import { Route as InstrutorAlunoIdRouteImport } from './routes/instrutor.aluno.$id'
 
@@ -138,6 +139,11 @@ const InstrutorPainelRoute = InstrutorPainelRouteImport.update({
   path: '/instrutor/painel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminEscolaIdRoute = AdminEscolaIdRouteImport.update({
+  id: '/admin/escola/$id',
+  path: '/admin/escola/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AlunoLeitorIdRoute = AlunoLeitorIdRouteImport.update({
   id: '/aluno/leitor/$id',
   path: '/aluno/leitor/$id',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
   '/instrutor/comercial': typeof InstrutorComercialRoute
   '/instrutor/painel': typeof InstrutorPainelRoute
+  '/admin/escola/$id': typeof AdminEscolaIdRoute
   '/aluno/leitor/$id': typeof AlunoLeitorIdRoute
   '/instrutor/aluno/$id': typeof InstrutorAlunoIdRoute
 }
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
   '/instrutor/comercial': typeof InstrutorComercialRoute
   '/instrutor/painel': typeof InstrutorPainelRoute
+  '/admin/escola/$id': typeof AdminEscolaIdRoute
   '/aluno/leitor/$id': typeof AlunoLeitorIdRoute
   '/instrutor/aluno/$id': typeof InstrutorAlunoIdRoute
 }
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/instrutor/avaliacao': typeof InstrutorAvaliacaoRoute
   '/instrutor/comercial': typeof InstrutorComercialRoute
   '/instrutor/painel': typeof InstrutorPainelRoute
+  '/admin/escola/$id': typeof AdminEscolaIdRoute
   '/aluno/leitor/$id': typeof AlunoLeitorIdRoute
   '/instrutor/aluno/$id': typeof InstrutorAlunoIdRoute
 }
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/instrutor/avaliacao'
     | '/instrutor/comercial'
     | '/instrutor/painel'
+    | '/admin/escola/$id'
     | '/aluno/leitor/$id'
     | '/instrutor/aluno/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -274,6 +284,7 @@ export interface FileRouteTypes {
     | '/instrutor/avaliacao'
     | '/instrutor/comercial'
     | '/instrutor/painel'
+    | '/admin/escola/$id'
     | '/aluno/leitor/$id'
     | '/instrutor/aluno/$id'
   id:
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/instrutor/avaliacao'
     | '/instrutor/comercial'
     | '/instrutor/painel'
+    | '/admin/escola/$id'
     | '/aluno/leitor/$id'
     | '/instrutor/aluno/$id'
   fileRoutesById: FileRoutesById
@@ -325,6 +337,7 @@ export interface RootRouteChildren {
   InstrutorAvaliacaoRoute: typeof InstrutorAvaliacaoRoute
   InstrutorComercialRoute: typeof InstrutorComercialRoute
   InstrutorPainelRoute: typeof InstrutorPainelRoute
+  AdminEscolaIdRoute: typeof AdminEscolaIdRoute
   AlunoLeitorIdRoute: typeof AlunoLeitorIdRoute
   InstrutorAlunoIdRoute: typeof InstrutorAlunoIdRoute
 }
@@ -478,6 +491,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstrutorPainelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/escola/$id': {
+      id: '/admin/escola/$id'
+      path: '/admin/escola/$id'
+      fullPath: '/admin/escola/$id'
+      preLoaderRoute: typeof AdminEscolaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aluno/leitor/$id': {
       id: '/aluno/leitor/$id'
       path: '/aluno/leitor/$id'
@@ -517,6 +537,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstrutorAvaliacaoRoute: InstrutorAvaliacaoRoute,
   InstrutorComercialRoute: InstrutorComercialRoute,
   InstrutorPainelRoute: InstrutorPainelRoute,
+  AdminEscolaIdRoute: AdminEscolaIdRoute,
   AlunoLeitorIdRoute: AlunoLeitorIdRoute,
   InstrutorAlunoIdRoute: InstrutorAlunoIdRoute,
 }

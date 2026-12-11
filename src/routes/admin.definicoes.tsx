@@ -20,7 +20,7 @@ function Page() {
           <div className="space-y-4">
             <div className="space-y-1.5"><Label htmlFor="com">Comissão por venda (€)</Label><Input id="com" type="number" min={0} step="0.5" value={state.settings.commissionCents / 100} onChange={(e) => set({ commissionCents: Math.max(0, Math.round(Number(e.target.value) * 100)) })} /></div>
             <div className="space-y-1.5"><Label htmlFor="disc">Desconto de referência dos códigos (%)</Label><Input id="disc" type="number" min={0} max={100} value={state.settings.defaultDiscountPct} onChange={(e) => set({ defaultDiscountPct: Math.min(100, Math.max(0, Number(e.target.value))) })} /></div>
-            <p className="text-xs text-muted-foreground">Sem regras fiscais (IVA, faturação) implementadas.</p>
+            <p className="text-xs text-muted-foreground">Valores e percentagens são exemplos ajustáveis, aplicam-se apenas a compras futuras simuladas e dependem de validação legal e fiscal. Sem regras fiscais (IVA, faturação) implementadas.</p>
           </div>
         </Section>
         <Section title="Dados de demonstração">

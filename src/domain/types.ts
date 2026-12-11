@@ -2,14 +2,14 @@
 export type Role = "aluno" | "instrutor" | "escola" | "admin";
 export type LicenseCategory = "A" | "B" | "C";
 
-export interface School { id: string; name: string; city: string; }
-export interface User { id: string; name: string; role: Role; schoolId?: string; email: string; category?: LicenseCategory; }
+export interface School { id: string; name: string; city: string; active?: boolean; }
+export interface User { id: string; name: string; role: Role; schoolId?: string; email: string; category?: LicenseCategory; active?: boolean; }
 
 /** Pedagogical link between student and instructor. Historic links keep `to`. */
 export interface InstructorLink { id: string; studentId: string; instructorId: string; from: string; to?: string; reason?: string; }
 
 export type ContentType = "manual" | "video";
-export interface Content { id: string; type: ContentType; category: LicenseCategory; title: string; description: string; pages?: number; durationMin?: number; }
+export interface Content { id: string; type: ContentType; category: LicenseCategory; title: string; description: string; pages?: number; durationMin?: number; status?: "rascunho" | "ativo"; }
 export interface CatalogItem { contentId: string; priceCents: number; active: boolean; }
 export interface AccessRight { studentId: string; contentId: string; grantedAt: string; source: "compra" | "escola" | "oferta"; }
 

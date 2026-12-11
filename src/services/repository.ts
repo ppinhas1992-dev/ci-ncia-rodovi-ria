@@ -4,17 +4,19 @@ import type { DemoState } from "./demo-store";
 import type { Evaluation, Role } from "@/domain/types";
 
 export function createRepository(state: DemoState) {
-  const userById = (id: string) => mock.users.find((u) => u.id === id);
+  const userById = (id: string) => state.users.find((u) => u.id === id);
   const currentLink = (studentId: string) => state.instructorLinks.find((l) => l.studentId === studentId && !l.to);
   const evaluationsFor = (studentId: string) =>
     state.evaluations.filter((e) => e.studentId === studentId).sort((a, b) => a.date.localeCompare(b.date));
   return {
-    users: (role?: Role, schoolId?: string) => mock.users.filter((u) => (!role || u.role === role) && (!schoolId || u.schoolId === schoolId)),
+    users: (role?: Role, schoolId?: string) => state.users.filter((u) => (!role || u.role === role) && (!schoolId || u.schoolId === schoolId)),
     userById,
-    schools: () => mock.schools,
-    schoolById: (id?: string) => mock.schools.find((s) => s.id === id),
-    contents: () => mock.contents,
-    contentById: (id: string) => mock.contents.find((c) => c.id === id),
+    schools: () => state.schools,
+    schoolById: (id?: string) => state.schools.find((s) => s.id === id),
+    /** Student-facing: drafts hidden unless already owned elsewhere via accessRights. */
+    contents: () => state.contents.filter((c) => c.status !== "rascunho"),
+    allContents: () => state.contents,
+    contentById: (id: string) => state.contents.find((c) => c.id === id),
     catalogItem: (contentId: string) => state.catalog.find((c) => c.contentId === contentId),
     hasAccess: (studentId: string, contentId: string) => state.accessRights.some((a) => a.studentId === studentId && a.contentId === contentId),
     currentLink,

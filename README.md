@@ -30,3 +30,10 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Administração (v0.6)
+- Escolas, utilizadores e conteúdos vivem em `DemoState` (localStorage); regras em `src/services/admin.ts` com testes em `src/test/admin.test.ts`.
+- Desativar escola/utilizador ou retirar conteúdo do catálogo nunca apaga histórico nem acessos já concedidos. Conteúdo com compradores não volta a rascunho.
+- Comissões: só o estado avança (pendente → validada → paga (exemplo)); valor e instrutor atribuído ficam fixos. Sem pagamentos, carteiras nem documentos fiscais.
+- "Valor bruto" não é receita líquida nem lucro; descontos aparecem como "sem base" porque a venda não guarda o preço de tabela.
+- CSV de vendas agregado por mês, sem nomes, emails nem IDs de pessoas. Estados e papéis não são controlo de acesso real.
