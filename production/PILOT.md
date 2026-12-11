@@ -9,3 +9,9 @@
 - [ ] Backups + restauro testado; monitorização de erros sem dados pessoais.
 - [ ] Testes `e2e/` adaptados a contas reais de teste; acessibilidade (teclado, leitor de ecrã, contraste) revista.
 - [ ] Escolas piloto informadas de que métricas com amostras pequenas não avaliam desempenho profissional.
+
+## Critérios e documentos relacionados
+- Critérios de aceitação, matriz de permissões e checklist de migração: `HANDOFF.md`.
+- Integração com sistemas de gestão (AGE): `AGE-INTEGRACAO.md` — só após API documentada, sandbox e autorização.
+- [ ] Fila offline com ecrã de revisão de itens rejeitados testada em rede instável.
+- [ ] Importação de horários testada com ficheiros sintéticos do fornecedor antes de dados reais.

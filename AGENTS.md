@@ -54,3 +54,5 @@ use the editor.
 - Admin changes go through appendAudit (services/audit.ts): ids and summaries only, no PII; merge only folds rapid typing. It is a local simulation, not a real audit.
 - Quality reports (services/quality.ts) measure record completeness grouped by phase/category/template, never by instructor or student; flag n < 5.
 - services/sync-outbox.ts: future server sync uses an idempotent outbox (key per record, exponential backoff, permanent rejections kept for review); AuthPort roles always come from the server. Not wired to any screen or service.
+- Schedule import (services/schedule-import.ts): neutral CSV contract, preview never mutates, apply needs explicit confirmation, idempotent by externalId, conflicts rejected not auto-resolved; imported lessons stay in DemoState.importedLessons. No AGE connection.
+- Outbox items carry a school+session scope; review items (rejected/exhausted/expired) are kept, never auto-dropped; flushes are serialised.

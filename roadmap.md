@@ -32,3 +32,11 @@
 - [x] Acessibilidade medida com axe em 18 rotas: contraste, nome do botão de perfil, cabeçalho de tabela vazio, landmark main, atalho de salto primeiro no teclado, botão fechar menu 44 px. Restam avisos benignos: atalho de salto fora de landmark e marca de água decorativa no leitor.
 - [x] Contrato AuthPort (demo sem sessão) e fila offline idempotente com testes de indisponibilidade e recuperação (não ligados a ecrãs)
 - [ ] Teste com leitor de ecrã real (não disponível no ambiente)
+
+## v0.9
+- [x] Importação simulada de horários (contrato AGE) com testes e página da escola
+- [x] Fila offline: revisão preservada, segregação, expiração, limite, concorrência
+- [x] 0 violações axe em 19 rotas; build OK
+- [x] Guia de entrega, matriz de permissões, critérios de aceitação, checklist de migração, perguntas ao fornecedor AGE
+- [ ] Leitor de ecrã real e dispositivos físicos (não disponível aqui)
+- [ ] Ligação a AGE (depende de API e autorização externas)
