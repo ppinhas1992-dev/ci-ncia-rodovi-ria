@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRightLeft, ClipboardCheck } from "lucide-react";
 import { AppShell } from "@/components/app/app-shell";
 import { EvaluationList, LessonTable, StudentProgress } from "@/components/app/student-views";
+import { InstructorPlan } from "@/components/app/plan-views";
 import { DemoTag, Section } from "@/components/app/ui-kit";
 import { Button } from "@/components/ui/button";
 import { users } from "@/data/mock";
@@ -33,6 +34,7 @@ function Page() {
       actions={<><Button asChild variant="outline" size="sm"><Link to="/instrutor/alunos"><ArrowLeft />Alunos</Link></Button><Button asChild size="sm"><Link to="/instrutor/avaliacao" search={{ aluno: id }}><ClipboardCheck />Avaliar aula</Link></Button></>}>
       <div className="mb-5 rounded-2xl bg-primary p-6 text-primary-foreground"><p className="text-xs uppercase tracking-widest opacity-75">Plano pedagógico · dados fictícios</p><h2 className="mt-2 text-xl font-semibold">Objetivo da próxima aula</h2><p className="mt-2">{last?.nextPlan || "Definir objetivos com o aluno."}</p><p className="mt-3 text-sm opacity-80">A consolidar: {focus.map((c) => c.name).join(" · ") || "Reforçar a autonomia."}</p>{next && <Button asChild variant="secondary" className="mt-4"><Link to="/instrutor/avaliacao" search={{ aluno: id, aula: next.id }}>Registar aula prática</Link></Button>}</div>
       <div className="grid gap-4 lg:grid-cols-2">
+        <Section title="Plano por competências" className="lg:col-span-2" action={<DemoTag>Local</DemoTag>}><InstructorPlan studentId={id} /></Section>
         <Section title="Progresso por competência"><StudentProgress studentId={id} /></Section>
         <Section title="Histórico de instrutores" action={<DemoTag>Ilustrativo</DemoTag>}>
           <ol className="space-y-2 text-sm">{repo.linkHistory(id).map((l) => (

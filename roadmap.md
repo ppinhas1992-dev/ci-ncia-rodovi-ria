@@ -22,3 +22,9 @@
 - [x] E: testes de código com treino por categoria, revisão de erros e resultados locais.
 - [x] F: scripts e2e/ e checklist de piloto.
 - [ ] Por fazer: medição de desempenho, auditoria completa de acessibilidade com leitor de ecrã, contraste medido.
+
+## v0.8
+- [x] Teste entre perfis (aula → avaliação → aluno → escola; transferência; fora do catálogo)
+- [x] Plano por competências com sugestões validadas pelo instrutor e vista do aluno
+- [ ] Modelos de avaliação configuráveis, relatórios de qualidade e auditoria simulada na administração
+- [ ] Revisão adicional das migrações SQL (não feita nesta iteração)

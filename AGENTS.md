@@ -45,3 +45,8 @@ use the editor.
 - services/geolocation.ts is the only geolocation code and no screen imports it; tests use mocks. services/ports.ts defines server adapters; any adapter must pass src/test/ports.contract.test.ts.
 - Quiz performance (services/quiz.ts, localStorage) stores only question ids/picks, separate from the question bank.
 - e2e/ holds Playwright scripts against the local dev server.
+
+## v0.8 decisions
+- Pedagogical plans live in DemoState.plans; rules (suggestions, transitions, student visibility) in services/plan.ts with tests. Why: suggestions are proposals only; students see items only after instructor validation.
+- COMPETENCY_CONTENTS is an illustrative demo mapping, never presented as an official programme; drafts and other categories are excluded.
+- e2e/integracao_perfis.py covers lesson → validation → student → school, transfer keeping sales, and off-catalogue access.
