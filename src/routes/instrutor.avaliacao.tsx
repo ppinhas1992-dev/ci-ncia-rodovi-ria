@@ -42,7 +42,7 @@ function Page() {
     if (lesson && (!practice || !canValidate(practice, scores, repo.competencies().map((c) => c.id)))) { toast.error("Termine a aula simulada e classifique todas as competências."); return; }
     if (!studentId) { toast.error("Escolha um aluno."); return; }
     if (missing) { toast.error(`Classifique todas as competências (faltam ${missing}).`); return; }
-    update((s) => ({ ...s, practices: s.practices.map((r) => r.lessonId === lesson?.id ? { ...r, status: "validada" as const } : r), evaluations: [...s.evaluations, { id: `av-local-${s.evaluations.length + 1}`, studentId, instructorId: ME, ...(lesson ? { lessonId: lesson.id } : {}), date: lesson?.date.slice(0, 10) ?? date, scores, overall, notes, nextPlan }] }));
+    update((s) => ({ ...s, practices: s.practices.map((r) => r.lessonId === lesson?.id ? { ...r, status: "validada" as const, log: [...(r.log ?? []), { action: "validar" as const, at: new Date().toISOString() }] } : r), evaluations: [...s.evaluations, { id: `av-local-${s.evaluations.length + 1}`, studentId, instructorId: ME, ...(lesson ? { lessonId: lesson.id } : {}), date: lesson?.date.slice(0, 10) ?? date, scores, overall, notes, nextPlan }] }));
     toast.success("Avaliação gravada localmente neste navegador (demonstração)."); setSaved(true);
   };
 
