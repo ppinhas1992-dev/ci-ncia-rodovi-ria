@@ -37,3 +37,9 @@ npm run dev
 - Comissões: só o estado avança (pendente → validada → paga (exemplo)); valor e instrutor atribuído ficam fixos. Sem pagamentos, carteiras nem documentos fiscais.
 - "Valor bruto" não é receita líquida nem lucro; descontos aparecem como "sem base" porque a venda não guarda o preço de tabela.
 - CSV de vendas agregado por mês, sem nomes, emails nem IDs de pessoas. Estados e papéis não são controlo de acesso real.
+
+## Versão 0.7 — preparação de produção
+- `production/README.md`: esquema PostgreSQL, RLS, testes de isolamento (só base local temporária), modelo de ameaças, migração, backups, retenção GPS, RGPD, limites de proteção de conteúdos. Nada foi aplicado a infraestrutura real.
+- `production/PILOT.md`: checklist de piloto. `e2e/`: testes de navegador entre perfis.
+- `src/services/ports.ts` + `src/test/ports.contract.test.ts`: contratos para futuros adaptadores de servidor.
+- `src/services/geolocation.ts`: módulo isolado, não ligado a nenhum ecrã; testado só com mocks.

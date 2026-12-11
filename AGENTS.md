@@ -36,3 +36,12 @@ use the editor.
 
 - School area: metrics derive only from demo data/local state, show sample size and "sem dados"; no rankings or performance judgments. CSV export is aggregated by competency, no personal or location data.
 - Admin area: schools/users/contents are editable copies in DemoState read through the repository; repo.contents() hides drafts from students, repo.allContents() is admin-only. Validation and commission transitions live in services/admin.ts with tests; never delete history or revoke accessRights when deactivating.
+
+## v0.7 decisions
+- Filters for school/admin dashboards and sales live in the URL via services/url-filters.ts (filterSearch + oneOf); unknown values fall back to defaults. Why: shareable, reload-safe, never trusted raw.
+- AppShell owns navigation: desktop sidebar (sticky inner column so the background spans long pages) and a mobile QuickNav (first four items + "Mais" opening the full menu). Why: no route is hidden on mobile.
+- Production drafts live in production/ (SQL migrations, RLS, isolation tests run only on a throwaway local Postgres via run-local-tests.sh). Never apply them to real infrastructure from this project; never use supabase/migrations for them.
+- RLS policies must not subquery tables the caller cannot read; use security-definer boolean helpers with fixed search_path. Why: isolation tests caught this bug.
+- services/geolocation.ts is the only geolocation code and no screen imports it; tests use mocks. services/ports.ts defines server adapters; any adapter must pass src/test/ports.contract.test.ts.
+- Quiz performance (services/quiz.ts, localStorage) stores only question ids/picks, separate from the question bank.
+- e2e/ holds Playwright scripts against the local dev server.
