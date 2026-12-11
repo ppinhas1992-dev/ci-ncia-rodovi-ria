@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search, Users } from "lucide-react";
 import { useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
-import { EvaluationList, StudentProgress } from "@/components/app/student-views";
+import { EvaluationList, LessonTable, StudentPracticeHistory, StudentProgress } from "@/components/app/student-views";
 import { EmptyState } from "@/components/app/ui-kit";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -38,14 +38,15 @@ function Page() {
         <Select value={cat} onValueChange={setCat}><SelectTrigger aria-label="Filtrar por categoria"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="todas">Todas</SelectItem><SelectItem value="A">Cat. A</SelectItem><SelectItem value="B">Cat. B</SelectItem><SelectItem value="C">Cat. C</SelectItem></SelectContent></Select>
       </div>
       {list.length === 0 ? <EmptyState icon={Users} title="Nenhum aluno corresponde aos filtros" /> : (
-        <div className="overflow-x-auto rounded-lg border bg-card"><Table><TableHeader><TableRow><TableHead>Aluno</TableHead><TableHead>Cat.</TableHead><TableHead>Instrutor atual</TableHead><TableHead /></TableRow></TableHeader>
+        <div className="overflow-x-auto rounded-lg border bg-card"><Table><TableHeader><TableRow><TableHead>Aluno</TableHead><TableHead>Cat.</TableHead><TableHead>Instrutor atual</TableHead><TableHead className="hidden sm:table-cell">Aulas / avaliações</TableHead><TableHead /></TableRow></TableHeader>
           <TableBody>{list.map((s) => (
             <TableRow key={s.id}><TableCell className="font-medium">{s.name}</TableCell><TableCell>{s.category}</TableCell>
               <TableCell><Select value={repo.currentLink(s.id)?.instructorId ?? ""} onValueChange={(v) => reassign(s.id, v)}><SelectTrigger className="w-44" aria-label={`Instrutor de ${s.name}`}><SelectValue placeholder="Sem instrutor" /></SelectTrigger><SelectContent>{instructors.map((i) => <SelectItem key={i.id} value={i.id}>{i.name}</SelectItem>)}</SelectContent></Select></TableCell>
-              <TableCell className="text-right"><Button size="sm" variant="outline" onClick={() => setOpen(s.id)}>Avaliações</Button></TableCell></TableRow>))}</TableBody></Table></div>)}
+              <TableCell className="hidden sm:table-cell">{repo.lessonsFor({ studentId: s.id }).length} / {repo.evaluationsFor(s.id).length}</TableCell>
+              <TableCell className="text-right"><Button size="sm" variant="outline" onClick={() => setOpen(s.id)}>Ficha</Button></TableCell></TableRow>))}</TableBody></Table></div>)}
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{sel?.name}</DialogTitle><DialogDescription>Progresso e avaliações (fictícios).</DialogDescription></DialogHeader>
-          {open && <div className="space-y-6"><StudentProgress studentId={open} /><EvaluationList studentId={open} /></div>}</DialogContent>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{sel?.name}</DialogTitle><DialogDescription>Ficha pedagógica (dados fictícios e registos locais). Instrutor atual: {open ? repo.currentInstructor(open)?.name ?? "—" : "—"}</DialogDescription></DialogHeader>
+          {open && <div className="space-y-6"><section><h3 className="mb-2 font-semibold">Progresso por competência</h3><StudentProgress studentId={open} /></section><section><h3 className="mb-2 font-semibold">Histórico de instrutores</h3><ul className="text-sm">{repo.linkHistory(open).map((l) => <li key={l.id}>{repo.userById(l.instructorId)?.name} · desde {l.from}{l.to ? ` até ${l.to}` : " (atual)"}</li>)}</ul></section><section><h3 className="mb-2 font-semibold">Aulas</h3><LessonTable studentId={open} /></section><section><h3 className="mb-2 font-semibold">Avaliações validadas</h3><EvaluationList studentId={open} /></section><section><h3 className="mb-2 font-semibold">Percursos práticos (simulados)</h3><StudentPracticeHistory studentId={open} /></section></div>}</DialogContent>
       </Dialog>
     </AppShell>
   );

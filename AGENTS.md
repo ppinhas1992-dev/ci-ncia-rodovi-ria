@@ -33,3 +33,5 @@ use the editor.
 - Keep simulated practical sessions in DemoState.practices, keyed by lessonId with original instructorId; this preserves history without changing commercial attribution.
 - Keep cycle transitions and human-rating validation in services/practice.ts with tests; SVG diagrams are static schematics, never geographic tracking.
 - Real GPS requires a separately reviewed provider, lesson-scoped consent, privacy/retention validation and native offline/background tests; no geolocation calls in this prototype.
+
+- School area: metrics derive only from demo data/local state, show sample size and "sem dados"; no rankings or performance judgments. CSV export is aggregated by competency, no personal or location data.
