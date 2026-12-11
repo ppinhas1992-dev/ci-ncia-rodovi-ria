@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, FlaskConical, LogOut, Menu, RotateCcw } from "lucide-react";
+import { ChevronDown, FlaskConical, LogOut, Menu, MoreHorizontal, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -27,7 +27,7 @@ function NavList({ role, onNavigate }: { role: Role; onNavigate?: () => void }) 
         const active = path === item.to || path.startsWith(item.to + "/");
         return (
           <Link key={item.to} to={item.to} onClick={onNavigate}
-            className={cn("flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+            className={cn("flex min-h-11 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
               active ? "bg-sidebar-primary text-sidebar-primary-foreground" : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground")}>
             <item.icon className="h-4 w-4 shrink-0" aria-hidden />
             {item.label}
@@ -42,13 +42,29 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
   return (
     <div className="flex h-full flex-col gap-6 p-4">
       <Link to="/" className="px-2 text-lg text-sidebar-foreground" onClick={onNavigate}><Wordmark /></Link>
-      <div className="px-2 text-xs uppercase tracking-wider text-sidebar-foreground/60">Área {roleLabel[role]}</div>
+      <div className="px-2 text-xs uppercase tracking-wider text-sidebar-foreground/75">Área {roleLabel[role]}</div>
       <NavList role={role} {...(onNavigate ? { onNavigate } : {})} />
       <div className="mt-auto rounded-md border border-sidebar-border p-3 text-xs text-sidebar-foreground/70">
         <FlaskConical className="mb-1 h-4 w-4" aria-hidden />
         Protótipo demonstrativo. Dados e valores fictícios; sem autenticação, pagamentos ou proteção de conteúdos reais.
       </div>
     </div>
+  );
+}
+
+/** Mobile/tablet bottom bar: first four areas + "Mais" opens the complete menu (no route is hidden). */
+function QuickNav({ role, onMore }: { role: Role; onMore: () => void }) {
+  const path = useRouterState({ select: (r) => r.location.pathname });
+  const items = navByRole[role].slice(0, 4);
+  return (
+    <nav aria-label="Acesso rápido" className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 backdrop-blur lg:hidden">
+      <ul className="mx-auto grid max-w-xl grid-cols-5">
+        {items.map((item) => { const active = path === item.to || path.startsWith(item.to + "/"); return (
+          <li key={item.to}><Link to={item.to} aria-current={active ? "page" : undefined} className={cn("flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-medium leading-tight focus-visible:outline-2 focus-visible:outline-ring", active ? "text-brand-accent" : "text-muted-foreground")}>
+            <item.icon className="h-5 w-5" aria-hidden /><span className="line-clamp-1 text-center">{item.label}</span></Link></li>); })}
+        <li><button type="button" onClick={onMore} className="flex min-h-14 w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"><MoreHorizontal className="h-5 w-5" aria-hidden />Mais</button></li>
+      </ul>
+    </nav>
   );
 }
 
@@ -59,11 +75,11 @@ export function AppShell({ role, title, description, actions, children }: { role
   const initials = (user?.name ?? "?").split(" ").map((p) => p[0]).join("").slice(0, 2);
   return (
     <div className="flex min-h-screen w-full bg-background">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 bg-sidebar lg:block"><SidebarBody role={role} /></aside>
+      <aside className="hidden w-64 shrink-0 bg-sidebar lg:block"><div className="sticky top-0 h-screen overflow-y-auto"><SidebarBody role={role} /></div></aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdrop-blur sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild><Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu"><Menu /></Button></SheetTrigger>
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 lg:hidden" aria-label="Abrir menu completo"><Menu /></Button></SheetTrigger>
             <SheetContent side="left" className="w-72 bg-sidebar p-0"><SheetTitle className="sr-only">Menu</SheetTitle><SidebarBody role={role} onNavigate={() => setOpen(false)} /></SheetContent>
           </Sheet>
           <Link to="/" className="text-base lg:hidden"><Wordmark /></Link>
@@ -89,7 +105,8 @@ export function AppShell({ role, title, description, actions, children }: { role
             </DropdownMenu>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-md">Saltar para o conteúdo</a>
+        <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6 lg:py-8">
           <div className="mb-6 grid gap-3 sm:flex sm:items-end sm:justify-between">
             <div className="min-w-0"><h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
               {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}</div>
@@ -97,6 +114,7 @@ export function AppShell({ role, title, description, actions, children }: { role
           </div>
           {children}
         </main>
+        <QuickNav role={role} onMore={() => setOpen(true)} />
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, Euro, Receipt, Search, Wallet } from "lucide-react";
-import { useState } from "react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/app-shell";
 import { PERIOD_OPTS, Pick } from "@/components/app/admin-kit";
@@ -13,13 +12,18 @@ import { useDemo } from "@/services/demo-store";
 import { euro, fmtDate } from "@/services/repository";
 import { useLocalToday } from "@/hooks/use-local-today";
 import { pageHead } from "@/lib/seo";
+import { filterSearch, oneOf, withParam } from "@/services/url-filters";
 
-export const Route = createFileRoute("/admin/vendas")({ head: () => pageHead("Vendas e relatórios", "Vendas, comissões e relatórios fictícios."), component: Page });
+export const Route = createFileRoute("/admin/vendas")({ validateSearch: filterSearch, head: () => pageHead("Vendas e relatórios", "Vendas, comissões e relatórios fictícios."), component: Page });
 const NEXT: Record<string, string> = { pendente: "Validar", validada: "Marcar paga (exemplo)" };
 
 function Page() {
   const { repo, update } = useDemo(); const today = useLocalToday();
-  const [status, setStatus] = useState("todos"); const [period, setPeriod] = useState("todos"); const [school, setSchool] = useState("todas"); const [instr, setInstr] = useState("todos"); const [q, setQ] = useState("");
+  const sp = Route.useSearch(); const nav = Route.useNavigate();
+  const set = (k: "estado" | "periodo" | "escola" | "instrutor" | "q", fb: string) => (v: string) => void nav({ to: ".", replace: true, search: (p) => withParam(p, k, v, fb) });
+  const status = oneOf(sp.estado, ["todos", "pendente", "validada", "paga (exemplo)"], "todos"); const period = oneOf(sp.periodo, PERIOD_OPTS.map(([k]) => k), "todos");
+  const school = oneOf(sp.escola, ["todas", ...repo.schools().map((e) => e.id)], "todas"); const instr = oneOf(sp.instrutor, ["todos", "sem", ...repo.users("instrutor").map((i) => i.id)], "todos"); const q = sp.q ?? "";
+  const setStatus = set("estado", "todos"); const setPeriod = set("periodo", "todos"); const setSchool = set("escola", "todas"); const setInstr = set("instrutor", "todos"); const setQ = set("q", "");
   const since = sinceDate(today, period === "todos" ? undefined : Number(period));
   const list = repo.sales().filter((s) => (status === "todos" || s.commissionStatus === status) && (!since || s.date >= since)
     && (school === "todas" || repo.userById(s.studentId)?.schoolId === school)

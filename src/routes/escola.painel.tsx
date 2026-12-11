@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDemo } from "@/services/demo-store";
 import { pageHead } from "@/lib/seo";
+import { CATEGORY_KEYS, filterSearch, oneOf, withParam } from "@/services/url-filters";
 
-export const Route = createFileRoute("/escola/painel")({ head: () => pageHead("Painel da escola", "Indicadores agregados da escola."), component: Page });
+export const Route = createFileRoute("/escola/painel")({ validateSearch: filterSearch, head: () => pageHead("Painel da escola", "Indicadores agregados da escola."), component: Page });
 const SCHOOL = "e1";
 /** Local calendar date (YYYY-MM-DD), computed client-side only to avoid SSR/timezone mismatch. */
 const localToday = () => new Date().toLocaleDateString("sv-SE");
@@ -16,7 +17,10 @@ const PERIODS: Record<string, { label: string; days?: number }> = { todos: { lab
 
 function Page() {
   const { repo, state } = useDemo();
-  const [period, setPeriod] = useState("todos"); const [cat, setCat] = useState("todas");
+  const sp = Route.useSearch(); const nav = Route.useNavigate();
+  const period = oneOf(sp.periodo, Object.keys(PERIODS), "todos"); const cat = oneOf(sp.categoria, CATEGORY_KEYS, "todas");
+  const setPeriod = (v: string) => void nav({ to: ".", replace: true, search: (p) => withParam(p, "periodo", v, "todos") });
+  const setCat = (v: string) => void nav({ to: ".", replace: true, search: (p) => withParam(p, "categoria", v, "todas") });
   const [TODAY, setToday] = useState<string | null>(null);
   useEffect(() => setToday(localToday()), []);
   const days = PERIODS[period]?.days;

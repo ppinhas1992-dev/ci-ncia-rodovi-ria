@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Building2, Euro, GraduationCap, Receipt, Users, Wallet } from "lucide-react";
-import { useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
 import { PERIOD_OPTS, Pick } from "@/components/app/admin-kit";
 import { DemoTag, MiniBars, Section, StatCard } from "@/components/app/ui-kit";
@@ -10,12 +9,17 @@ import { euro } from "@/services/repository";
 import { sinceDate, summarize } from "@/services/admin";
 import { useLocalToday } from "@/hooks/use-local-today";
 import { pageHead } from "@/lib/seo";
+import { CATEGORY_KEYS, filterSearch, oneOf, withParam } from "@/services/url-filters";
 
-export const Route = createFileRoute("/admin/painel")({ head: () => pageHead("Administração", "Painel global da plataforma."), component: Page });
+export const Route = createFileRoute("/admin/painel")({ validateSearch: filterSearch, head: () => pageHead("Administração", "Painel global da plataforma."), component: Page });
 
 function Page() {
   const { repo } = useDemo(); const today = useLocalToday();
-  const [period, setPeriod] = useState("todos"); const [school, setSchool] = useState("todas"); const [cat, setCat] = useState("todas");
+  const sp = Route.useSearch(); const nav = Route.useNavigate();
+  const period = oneOf(sp.periodo, PERIOD_OPTS.map(([k]) => k), "todos"); const school = oneOf(sp.escola, ["todas", ...repo.schools().map((e) => e.id)], "todas"); const cat = oneOf(sp.categoria, CATEGORY_KEYS, "todas");
+  const setPeriod = (v: string) => void nav({ to: ".", replace: true, search: (p) => withParam(p, "periodo", v, "todos") });
+  const setSchool = (v: string) => void nav({ to: ".", replace: true, search: (p) => withParam(p, "escola", v, "todas") });
+  const setCat = (v: string) => void nav({ to: ".", replace: true, search: (p) => withParam(p, "categoria", v, "todas") });
   const since = sinceDate(today, period === "todos" ? undefined : Number(period));
   const sales = repo.sales().filter((s) => (!since || s.date >= since)
     && (school === "todas" || repo.userById(s.studentId)?.schoolId === school)
