@@ -29,7 +29,7 @@ function Page() {
   const scheduled = lessons.filter((l) => l.status === "agendada" && !!TODAY && l.date.slice(0, 10) >= TODAY);
   const done = lessons.filter((l) => l.status === "realizada" && inPeriod(l.date));
   const evals = students.flatMap((s) => repo.evaluationsFor(s.id)).filter((e) => inPeriod(e.date));
-  const pending = done.filter((l) => !evals.some((e) => e.lessonId === l.id));
+  const pending = done.filter((l) => !repo.evaluationsFor(l.studentId).some((e) => e.lessonId === l.id));
   const practices = state.practices.filter((p) => ids.has(p.studentId) && p.status === "validada").length;
   const comp = repo.competencies().map((c) => { const v = evals.map((e) => e.scores[c.id]).filter((x): x is number => x !== undefined); return { c, n: v.length, avg: v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : 0 }; });
   const hard = comp.filter((x) => x.n > 0).sort((a, b) => a.avg - b.avg).slice(0, 3);
