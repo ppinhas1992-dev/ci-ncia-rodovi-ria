@@ -75,7 +75,7 @@ export function AppShell({ role, title, description, actions, children }: { role
   const initials = (user?.name ?? "?").split(" ").map((p) => p[0]).join("").slice(0, 2);
   return (
     <div className="flex min-h-screen w-full bg-background">
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-md">Saltar para o conteúdo</a>
+        <nav aria-label="Atalhos"><a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-md">Saltar para o conteúdo</a></nav>
       <aside className="[--brand-accent:oklch(0.8_0.11_245)] hidden w-64 shrink-0 bg-sidebar lg:block"><div className="sticky top-0 h-screen overflow-y-auto"><SidebarBody role={role} /></div></aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdrop-blur sm:px-6">

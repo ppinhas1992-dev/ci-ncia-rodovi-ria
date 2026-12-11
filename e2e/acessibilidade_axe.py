@@ -2,7 +2,7 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 from axe_playwright_python.async_playwright import Axe
-R=["/","/aluno/painel","/aluno/biblioteca","/aluno/testes","/aluno/historico","/aluno/leitor/m-b","/instrutor/painel","/instrutor/avaliacao?aluno=s1","/instrutor/aluno/s1","/escola/painel","/escola/alunos","/escola/qualidade","/admin/painel","/admin/modelos","/admin/qualidade","/admin/auditoria","/admin/vendas","/admin/conteudos"]
+R=["/","/aluno/painel","/aluno/biblioteca","/aluno/testes","/aluno/historico","/aluno/leitor/m-b","/instrutor/painel","/instrutor/avaliacao?aluno=s1","/instrutor/aluno/s1","/escola/painel","/escola/alunos","/escola/qualidade","/admin/painel","/admin/modelos","/admin/qualidade","/admin/auditoria","/admin/vendas","/admin/conteudos","/escola/importar"]
 async def m():
   async with async_playwright() as p:
     b=await p.chromium.launch(); pg=await b.new_page(viewport={"width":1280,"height":900}); axe=Axe(); agg={}

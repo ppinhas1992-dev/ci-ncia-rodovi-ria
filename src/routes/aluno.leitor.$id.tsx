@@ -54,7 +54,7 @@ function Page() {
           </div>
         </div>
         <div className="relative min-h-[420px] overflow-hidden rounded-lg border bg-card p-8 shadow-sm">
-          <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center text-4xl font-bold text-muted-foreground/10 -rotate-12 select-none">AMOSTRA · DEMO</div>
+          <div aria-hidden data-wm="AMOSTRA · DEMO" className="pointer-events-none absolute inset-0 flex items-center justify-center text-4xl font-bold text-muted-foreground/10 -rotate-12 select-none before:content-[attr(data-wm)]" />
           {locked ? <EmptyState icon={Lock} title="Página bloqueada" text="Na pré-visualização só a primeira página está disponível." action={<Button asChild><Link to="/aluno/compras" search={{ item: id }}>Ver opções de compra (simulação)</Link></Button>} />
             : <><p className="text-xs uppercase tracking-wide text-muted-foreground">Página {p + 1} de {pages.length}</p><p className="mt-4 leading-relaxed" style={{ fontSize: `${size}rem` }}>{pages[p]}</p></>}
         </div>
