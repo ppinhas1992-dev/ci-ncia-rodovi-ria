@@ -30,5 +30,5 @@
 - [ ] Revisão adicional das migrações SQL (não feita nesta iteração)
 - [x] Revisão SQL offline: 0003 modelos/planos, 40 verificações locais
 - [x] Acessibilidade medida com axe em 18 rotas: contraste, nome do botão de perfil, cabeçalho de tabela vazio, landmark main, atalho de salto primeiro no teclado, botão fechar menu 44 px. Restam avisos benignos: atalho de salto fora de landmark e marca de água decorativa no leitor.
-- [ ] Adaptadores de autenticação/sincronização com simulação de indisponibilidade (não feito)
+- [x] Contrato AuthPort (demo sem sessão) e fila offline idempotente com testes de indisponibilidade e recuperação (não ligados a ecrãs)
 - [ ] Teste com leitor de ecrã real (não disponível no ambiente)
